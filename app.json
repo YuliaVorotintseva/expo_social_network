@@ -1,0 +1,9 @@
+{
+  "name": "social_network_task_5",
+  "slug": "social_network_task_5",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "newArchEnabled": true
+}

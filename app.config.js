@@ -1,0 +1,14 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export default {
+  name: 'social_network_task_5',
+  slug: 'social_network_task_5',
+  platforms: ['ios', 'android'],
+  newArchEnabled: true,
+  extra: {
+    requestURL: process.env.REQUEST_URL,
+    graphqlURL: process.env.GRAPHQL_URL,
+  },
+};

@@ -1,7 +1,7 @@
 # Ignore artifacts:
-lib
+.lib
 build
 coverage
 node_modules
-src/shared/types/api-types.ts
+src/shared/types/api-types.d.ts
 **/__generated__/

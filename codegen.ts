@@ -9,7 +9,7 @@ const config: CodegenConfig = {
       presetConfig: {
         folder: '__generated__',
         extension: '.tsx',
-        baseTypesPath: './src/shared/types/api-types.ts',
+        baseTypesPath: './src/shared/types/api-types.d.ts',
       },
       plugins: ['typescript-operations', 'typescript-react-apollo'],
       config: {
@@ -26,7 +26,7 @@ const config: CodegenConfig = {
         reactApolloVersion: 3,
       },
     },
-    './src/shared/types/api-types.ts': {
+    './src/shared/types/api-types.d.ts': {
       plugins: [
         'typescript',
         'typescript-operations',

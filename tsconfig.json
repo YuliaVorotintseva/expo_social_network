@@ -13,10 +13,10 @@
     "noUncheckedSideEffectImports": true
   },
   "exclude": [
-    "src/shared/types/api-types.ts",
+    "src/shared/types/api-types.d.ts",
     "**/__generated__/",
     "node_modules/",
-    "lib",
+    ".lib",
     "*.config.ts",
     "*.config.js",
     "android/",

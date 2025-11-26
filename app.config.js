@@ -11,4 +11,7 @@ export default {
     requestURL: process.env.REQUEST_URL,
     graphqlURL: process.env.GRAPHQL_URL,
   },
+  expo: {
+    plugins: ['expo-router'],
+  },
 };

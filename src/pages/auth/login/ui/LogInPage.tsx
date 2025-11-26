@@ -24,7 +24,7 @@ type LogInPageProps = {
   navigation: NavigationProp<AuthStackParamList>;
 };
 
-export const LogInInPage: FC<LogInPageProps> = ({ navigation }) => {
+export const LogInPage: FC<LogInPageProps> = ({ navigation }) => {
   const { login, error } = useLogin();
   const {
     control,

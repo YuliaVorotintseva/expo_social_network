@@ -1,3 +1,3 @@
-import { LogInInPage } from './ui/LogInPage';
+import { LogInPage } from './ui/LogInPage';
 
-export default LogInInPage;
+export default LogInPage;

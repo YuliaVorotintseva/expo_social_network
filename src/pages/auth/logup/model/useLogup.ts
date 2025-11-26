@@ -1,19 +1,16 @@
-import {
-  SignUpRequest,
-  UserModel,
-  useSignUpUserMutation,
-} from '../../../../shared/types/api-types';
+/*import { SignUpRequest, UserModel } from '../../../../shared/types/api-types';
+import { useSignUpUserMutation } from '../../../../shared/api/graphql/users/endpoints/sign-up/__generated__/SignUpUser.mutation';
 import {
   SecureStorageService,
   SecureStorageServiceKeys,
-} from '../../../../shared/services/SecureStorageService';
+} from '../../../../shared/services/SecureStorageService';*/
 
-export const useLogup = (onNext: () => void) => {
-  const [logUpUserMutation, { loading, error }] = useSignUpUserMutation();
+export const useLogup = () => {
+  /*const [userSignUp, { loading, error }] = useSignUpUserMutation();
 
   const logup = async (input: SignUpRequest) => {
     try {
-      const { data } = await logUpUserMutation({
+      const { data } = await userSignUp({
         variables: { input },
       });
 
@@ -39,5 +36,5 @@ export const useLogup = (onNext: () => void) => {
     logup,
     loading,
     error,
-  };
+  };*/
 };

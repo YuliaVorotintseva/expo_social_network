@@ -1,21 +1,18 @@
-import {
+/*import {
   SecureStorageService,
   SecureStorageServiceKeys,
 } from '../../../../shared/services/SecureStorageService';
-import {
-  SignInRequest,
-  UserModel,
-  useSignInUserMutation,
-} from '../../../../shared/types/api-types';
-import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';
+import { SignInRequest, UserModel } from '../../../../shared/types/api-types';
+import { useSignInUserMutation } from '../../../../shared/api/graphql/users/endpoints/sign-in/__generated__/SignInUser.mutation';
+import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';*/
 
 export const useLogin = () => {
-  const [logInUserMutation, { loading, error }] = useSignInUserMutation();
+  /*const [userSignIn, { loading, error }] = useSignInUserMutation();
   const { switchIsAuthenticated } = useAuth();
 
   const login = async (input: SignInRequest) => {
     try {
-      const { data } = await logInUserMutation({
+      const { data } = await userSignIn({
         variables: { input },
       });
 
@@ -43,5 +40,5 @@ export const useLogin = () => {
     login,
     loading,
     error,
-  };
+  };*/
 };

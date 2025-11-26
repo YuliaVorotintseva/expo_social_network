@@ -14,18 +14,18 @@ import {
 
 import { AuthStackParamList } from '../../../../shared/config/navigationTypes';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
-//import { useLogin } from '../model/useLogin';
+import { useLogin } from '../model/useLogin';
 
 import styles from './styles';
 import { SignInFormData, defaultSignInValues } from '../lib/form-resolver';
-//import { SignInRequest } from '../../../../shared/types/api-types';
+import { SignInRequest } from '../../../../shared/types/api-types';
 
 type LogInPageProps = {
   navigation: NavigationProp<AuthStackParamList>;
 };
 
 export const LogInInPage: FC<LogInPageProps> = ({ navigation }) => {
-  //const { login, error } = useLogin();
+  const { login, error } = useLogin();
   const {
     control,
     handleSubmit,
@@ -34,9 +34,9 @@ export const LogInInPage: FC<LogInPageProps> = ({ navigation }) => {
     defaultValues: defaultSignInValues,
   });
 
-  const onSubmit = handleSubmit(async () => {
+  const onSubmit = handleSubmit(async (input: SignInRequest) => {
     try {
-      //await login(input);
+      await login(input);
     } catch (error: unknown) {
       console.error(error);
     }
@@ -86,7 +86,7 @@ export const LogInInPage: FC<LogInPageProps> = ({ navigation }) => {
                 />
               )}
             />
-            {/*!!error && <Text style={styles.error}>{error}</Text>*/}
+            {!!error && <Text style={styles.error}>{error}</Text>}
           </View>
           <View style={styles.formBtns}>
             <View style={styles.signUp}>

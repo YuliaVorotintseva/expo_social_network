@@ -16,20 +16,20 @@ import {
 import { AuthStackParamList } from '../../../../shared/config/navigationTypes';
 import { defaultSignUpValues, SignUpFormData } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
-//import { SCREEN_NAMES } from '../../../../shared/config/screenNames';
-//import { useLogup } from '../model/useLogup';
+import { SCREEN_NAMES } from '../../../../shared/config/screenNames';
+import { useLogup } from '../model/useLogup';
 
 import styles from './styles';
-//import { SignUpRequest } from '../../../../shared/types/api-types';
+import { SignUpRequest } from '../../../../shared/types/api-types';
 
 type LogUpPageProps = {
   navigation: NavigationProp<AuthStackParamList>;
 };
 
 export const LogUpPage: FC<LogUpPageProps> = ({ navigation }) => {
-  //const { logup, error } = useLogup(() =>
-  //  navigation.navigate(SCREEN_NAMES.SUCCESS),
-  //);
+  const { logup, error } = useLogup(() =>
+    navigation.navigate(SCREEN_NAMES.SUCCESS),
+  );
   const {
     control,
     handleSubmit,
@@ -38,9 +38,9 @@ export const LogUpPage: FC<LogUpPageProps> = ({ navigation }) => {
     defaultValues: defaultSignUpValues,
   });
 
-  const onSubmit = handleSubmit(async () => {
+  const onSubmit = handleSubmit(async (input: SignUpRequest) => {
     try {
-      //await logup(input);
+      await logup(input);
     } catch (error: unknown) {
       console.error(error);
     }
@@ -107,7 +107,7 @@ export const LogUpPage: FC<LogUpPageProps> = ({ navigation }) => {
                   />
                 )}
               />
-              {/*!!error && <Text style={styles.error}>{error}</Text>*/}
+              {!!error && <Text style={styles.error}>{error}</Text>}
             </View>
             <View style={styles.formBtns}>
               <View style={styles.signIn}>

@@ -1,4 +1,4 @@
-import { type CodegenConfig } from '@graphql-codegen/cli';
+import type { CodegenConfig } from '@graphql-codegen/cli';
 
 const config: CodegenConfig = {
   schema: 'https://internship-social-media.purrweb.net/graphql',
@@ -9,7 +9,7 @@ const config: CodegenConfig = {
       config: {
         enumsAsTypes: true,
         nonOptionalTypename: true,
-        esModule: true,
+        useTypeImports: true,
       },
     },
     'src/shared/api/graphql/': {
@@ -26,10 +26,13 @@ const config: CodegenConfig = {
         withHooks: true,
         withComponent: false,
         withHOC: false,
-        esModule: true,
+        useTypeImports: true,
         nonOptionalTypename: true,
         importAll: false,
-        useTypeImports: true,
+        hooksImportFrom: '@apollo/client/react',
+        apolloReactHooksImportFrom: '@apollo/client/react',
+        apolloReactCommonImportFrom: '@apollo/client/react',
+        reactApolloVersion: 4,
       },
     },
   },

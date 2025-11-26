@@ -2,6 +2,52 @@
   "name": "social_network_task_5",
   "version": "1.0.0",
   "main": "expo-router/entry",
+  "scripts": {
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "start": "expo start --clear",
+    "start:dev-client": "expo start --dev-client",
+    "web": "expo start --web",
+    "lint": "yarn run lint:eslint && yarn run lint:prettier",
+    "lint:eslint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:prettier": "prettier --check .",
+    "lint:fix": "yarn run lint:eslint:fix && yarn run lint:prettier:fix",
+    "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "lint:prettier:fix": "prettier --write .",
+    "generate:types": "graphql-codegen --config codegen.ts --generates ./src/shared/types/api-types.ts --no-cache",
+    "generate:hooks": "graphql-codegen --config codegen.ts --generates src/shared/api/qraphql/ --no-cache",
+    "generate": "yarn generate:types && yarn generate:hooks",
+    "prepare": "husky",
+    "typecheck": "tsc --noEmit"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json}": [
+      "yarn lint:prettier:fix"
+    ]
+  },
+  "graphql": {
+    "schema": "https://internship-social-media.purrweb.net/graphql",
+    "documents": "**/*.{graphql,gql,js,ts,jsx,tsx}"
+  },
+  "packageManager": "yarn@1.22.22",
+  "dependencies": {
+    "@apollo/client": "^4.0.9",
+    "axios": "^1.13.2",
+    "expo": "^54.0.25",
+    "expo-constants": "^18.0.10",
+    "expo-dev-client": "^6.0.18",
+    "expo-linking": "^8.0.9",
+    "expo-router": "^6.0.15",
+    "expo-secure-store": "^15.0.7",
+    "expo-sharing": "^14.0.7",
+    "graphql": "^16.12.0",
+    "react": "^19.2.0",
+    "react-hook-form": "^7.66.1",
+    "react-native": "^0.82.1",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-svg": "^15.15.0",
+    "rxjs": "^7.8.2"
+  },
   "devDependencies": {
     "@eslint/js": "^9.20.0",
     "@graphql-codegen/cli": "^6.1.0",
@@ -32,75 +78,5 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.47.0",
     "zod": "^4.1.13"
-  },
-  "overrides": {
-    "typescript@*": "$typescript"
-  },
-  "scripts": {
-    "android": "expo run:android",
-    "ios": "expo run:ios",
-    "start": "expo start --clear",
-    "start:dev-client": "expo start --dev-client",
-    "web": "expo start --web",
-    "lint": "yarn run lint:eslint && yarn run lint:prettier",
-    "lint:eslint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "lint:prettier": "prettier --check .",
-    "lint:fix": "yarn run lint:eslint:fix && yarn run lint:prettier:fix",
-    "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
-    "lint:prettier:fix": "prettier --write .",
-    "generate:types": "graphql-codegen --config codegen.ts --generates ./src/shared/types/api-types.ts",
-    "generate:hooks": "graphql-codegen --config codegen.ts --generates src/shared/api/qraphql/",
-    "generate": "yarn generate:types && yarn generate:hooks",
-    "prepare": "husky",
-    "typecheck": "tsc --noEmit"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,json}": [
-      "yarn lint:prettier:fix"
-    ]
-  },
-  "graphql": {
-    "schema": "https://internship-social-media.purrweb.net/graphql",
-    "documents": "**/*.{graphql,gql,js,ts,jsx,tsx}"
-  },
-  "browser": {
-    "fs": false,
-    "os": false,
-    "path": false,
-    "crypto": false,
-    "buffer": false,
-    "source-map-support": false,
-    "inspector": false,
-    "perf_hooks": false
-  },
-  "packageManager": "yarn@1.22.22",
-  "volta": {
-    "node": "20.1.0",
-    "npm": "8.19.4"
-  },
-  "gitHead": "c63de15a992d37f0d6cec03ac7631872838602cb",
-  "private": true,
-  "dependencies": {
-    "@apollo/client": "^4.0.9",
-    "@react-navigation/bottom-tabs": "^7.8.6",
-    "@react-navigation/native": "^7.1.21",
-    "@react-navigation/native-stack": "^7.8.0",
-    "axios": "^1.13.2",
-    "expo": "^54.0.25",
-    "expo-constants": "^18.0.10",
-    "expo-dev-client": "^6.0.18",
-    "expo-linking": "^8.0.9",
-    "expo-router": "^6.0.15",
-    "expo-secure-store": "^15.0.7",
-    "expo-sharing": "^14.0.7",
-    "graphql": "^16.12.0",
-    "react": "^19.2.0",
-    "react-hook-form": "^7.66.1",
-    "react-native": "^0.82.1",
-    "react-native-keychain": "^10.0.0",
-    "react-native-safe-area-context": "^5.6.2",
-    "react-native-screens": "^4.18.0",
-    "react-native-svg": "^15.15.0",
-    "rxjs": "^7.8.2"
   }
 }

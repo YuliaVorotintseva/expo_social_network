@@ -4,6 +4,8 @@
 src/shared/types/api-types.ts
 **/__generated__/
 
+.vscode/
+
 # dependencies
 node_modules/
 

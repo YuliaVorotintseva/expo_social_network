@@ -6,11 +6,11 @@ import {
 } from '../../../../shared/services/SecureStorageService';
 
 export const useLogup = (onNext: () => void) => {
-  const [userSignUp, { loading, error }] = useSignUpUserMutation();
+  const [signUpUser, { loading, error }] = useSignUpUserMutation();
 
   const logup = async (input: SignUpRequest) => {
     try {
-      const { data } = await userSignUp({
+      const { data } = await signUpUser({
         variables: { input },
       });
 

@@ -1,32 +1,25 @@
 import { FC } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { NavigationProp } from '@react-navigation/native';
 import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
 
-import { AuthStackParamList } from '../../../../shared/config/navigationTypes';
 import { defaultSignUpValues, SignUpFormData } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
 import { SCREEN_NAMES } from '../../../../shared/config/screenNames';
+import { SignUpRequest } from '../../../../shared/types/api-types';
 import { useLogup } from '../model/useLogup';
 
-import styles from './styles';
-import { SignUpRequest } from '../../../../shared/types/api-types';
+import styles from '../../styles';
 
-type LogUpPageProps = {
-  navigation: NavigationProp<AuthStackParamList>;
-};
-
-export const LogUpPage: FC<LogUpPageProps> = ({ navigation }) => {
+export const LogUpPage: FC = ({ navigation }: any) => {
   const { logup, error } = useLogup(() =>
     navigation.navigate(SCREEN_NAMES.SUCCESS),
   );
@@ -53,87 +46,83 @@ export const LogUpPage: FC<LogUpPageProps> = ({ navigation }) => {
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
-          <ScrollView
-            contentContainerStyle={styles.content}
-            keyboardShouldPersistTaps="handled"
-          >
-            <View style={styles.formInputs}>
-              <Text style={styles.formText}>Registration</Text>
-              <Controller
-                name="email"
-                control={control}
-                render={({
-                  field: { onBlur, onChange, value },
-                  fieldState: { error },
-                }) => (
-                  <View>
-                    <Text style={styles.label}>E-mail</Text>
-                    <TextInput
-                      placeholder="Enter your e-mail"
-                      onBlur={onBlur}
-                      onChangeText={onChange}
-                      value={value}
-                      keyboardType="email-address"
-                      autoCapitalize="none"
-                      style={styles.input}
-                    />
-                    {!!error && (
-                      <Text style={styles.error}>{error.message}</Text>
-                    )}
-                  </View>
-                )}
-              />
-              <Controller
-                name="password"
-                control={control}
-                render={({ field, fieldState: { error } }) => (
-                  <PasswordInput
-                    field={field}
-                    error={error?.message}
-                    label="Password"
-                    placeholder="Enter your password"
+          <View>
+            <Text style={styles.title}>Join us</Text>
+            <Text>You will be able to fully communicate</Text>
+          </View>
+          <View style={styles.formInputs}>
+            <Controller
+              name="email"
+              control={control}
+              render={({
+                field: { onBlur, onChange, value },
+                fieldState: { error },
+              }) => (
+                <View>
+                  <Text style={styles.label}>E-mail</Text>
+                  <TextInput
+                    placeholder="Enter your e-mail"
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    style={styles.input}
                   />
-                )}
-              />
-              <Controller
-                name="passwordConfirm"
-                control={control}
-                render={({ field, fieldState: { error } }) => (
-                  <PasswordInput
-                    field={field}
-                    error={error?.message}
-                    label="Confirm password"
-                    placeholder="Confirm your password"
-                  />
-                )}
-              />
-              {!!error && <Text style={styles.error}>{error}</Text>}
-            </View>
-            <View style={styles.formBtns}>
-              <View style={styles.signIn}>
-                <Text>Already have an account?</Text>
-                <Pressable
-                  onPress={() => navigation.navigate('LogIn')}
-                  style={styles.signinBtn}
-                >
-                  <Text style={styles.signinBtnText}>Log in</Text>
-                </Pressable>
-              </View>
+                  {!!error && <Text style={styles.error}>{error.message}</Text>}
+                </View>
+              )}
+            />
+            <Controller
+              name="password"
+              control={control}
+              render={({ field, fieldState: { error } }) => (
+                <PasswordInput
+                  field={field}
+                  error={error?.message}
+                  label="Password"
+                  placeholder="Enter your password"
+                />
+              )}
+            />
+            <Controller
+              name="passwordConfirm"
+              control={control}
+              render={({ field, fieldState: { error } }) => (
+                <PasswordInput
+                  field={field}
+                  error={error?.message}
+                  label="Confirm password"
+                  placeholder="Confirm your password"
+                />
+              )}
+            />
+            {!!error && <Text style={styles.error}>{error.message}</Text>}
+          </View>
+          <View style={styles.formBtns}>
+            <View style={styles.auth}>
+              <Text>Already have an account?</Text>
               <Pressable
-                onPress={onSubmit}
-                style={[
-                  styles.registrationBtn,
-                  {
-                    backgroundColor:
-                      isDirty && !isSubmitting ? '#2A2A2A' : '#EBEBEB',
-                  },
-                ]}
-                disabled={!isDirty || isSubmitting}
+                onPress={() => navigation.navigate('LogIn')}
+                style={styles.authBtn}
               >
-                <Text style={styles.registrationBtnText}>Continue</Text>
+                <Text style={styles.authBtnText}>Log in</Text>
               </Pressable>
             </View>
-          </ScrollView>
+            <Pressable
+              onPress={onSubmit}
+              style={[
+                styles.confirmBtn,
+                {
+                  backgroundColor:
+                    isDirty && !isSubmitting ? '#2A2A2A' : '#EBEBEB',
+                },
+              ]}
+              disabled={!isDirty || isSubmitting}
+            >
+              <Text style={styles.confirmBtnText}>Continue</Text>
+            </Pressable>
+          </View>
         </View>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

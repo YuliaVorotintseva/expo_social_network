@@ -7,12 +7,12 @@ import { useSignInUserMutation } from '../../../../shared/api/graphql/users/endp
 import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';
 
 export const useLogin = () => {
-  const [userSignIn, { loading, error }] = useSignInUserMutation();
+  const [signInUser, { loading, error }] = useSignInUserMutation();
   const { switchIsAuthenticated } = useAuth();
 
   const login = async (input: SignInRequest) => {
     try {
-      const { data } = await userSignIn({
+      const { data } = await signInUser({
         variables: { input },
       });
 

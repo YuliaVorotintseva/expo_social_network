@@ -12,6 +12,7 @@ export default {
     graphqlURL: process.env.GRAPHQL_URL,
   },
   expo: {
+    sdkVersion: '51.0.0',
     plugins: ['expo-router'],
   },
 };

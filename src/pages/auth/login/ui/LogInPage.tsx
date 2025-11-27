@@ -1,6 +1,5 @@
 import React, { FC } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { NavigationProp } from '@react-navigation/native';
 import {
   View,
   TextInput,
@@ -12,19 +11,14 @@ import {
   Keyboard,
 } from 'react-native';
 
-import { AuthStackParamList } from '../../../../shared/config/navigationTypes';
+import { SignInFormData, defaultSignInValues } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
+import { SignInRequest } from '../../../../shared/types/api-types';
 import { useLogin } from '../model/useLogin';
 
-import styles from './styles';
-import { SignInFormData, defaultSignInValues } from '../lib/form-resolver';
-import { SignInRequest } from '../../../../shared/types/api-types';
+import styles from '../../styles';
 
-type LogInPageProps = {
-  navigation: NavigationProp<AuthStackParamList>;
-};
-
-export const LogInPage: FC<LogInPageProps> = ({ navigation }) => {
+export const LogInPage: FC = ({ navigation }: any) => {
   const { login, error } = useLogin();
   const {
     control,
@@ -48,10 +42,12 @@ export const LogInPage: FC<LogInPageProps> = ({ navigation }) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
-          <View style={styles.formInputs}>
-            <Text style={styles.formText}>Log in</Text>
+        <View style={styles.content}>
+          <View>
+            <Text style={styles.title}>Log in</Text>
             <Text>You will be able to fully communicate</Text>
+          </View>
+          <View style={styles.formInputs}>
             <Controller
               name="email"
               control={control}
@@ -86,16 +82,16 @@ export const LogInPage: FC<LogInPageProps> = ({ navigation }) => {
                 />
               )}
             />
-            {!!error && <Text style={styles.error}>{error}</Text>}
+            {!!error && <Text style={styles.error}>{error.message}</Text>}
           </View>
           <View style={styles.formBtns}>
-            <View style={styles.signUp}>
+            <View style={styles.auth}>
               <Text>No account?</Text>
               <Pressable
-                onPress={() => navigation.navigate('LogUp')}
-                style={styles.signupBtn}
+                onPress={() => navigation.navigate('logup')}
+                style={styles.authBtn}
               >
-                <Text style={styles.signupBtnText}>Register</Text>
+                <Text style={styles.authBtnText}>Register</Text>
               </Pressable>
             </View>
             <Pressable

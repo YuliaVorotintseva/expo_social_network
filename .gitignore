@@ -14,7 +14,6 @@ node_modules/
 dist/
 .lib/
 web-build/
-expo-env.d.ts
 
 # Native
 *.orig.*

@@ -28,6 +28,7 @@ export const LogInPage: FC = () => {
     formState: { isDirty, isSubmitting },
   } = useForm<SignInFormData>({
     defaultValues: defaultSignInValues,
+    mode: 'onBlur',
   });
 
   const onSubmit = handleSubmit(async (input: SignInRequest) => {

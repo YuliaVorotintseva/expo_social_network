@@ -6,11 +6,11 @@ import {
 } from '../../../../shared/services/SecureStorageService';
 
 export const useLogup = (onNext: () => void) => {
-  const [signUpUser, { loading, error }] = useSignUpUserMutation();
+  const [signUpUserMutation, { loading, error }] = useSignUpUserMutation();
 
   const logup = async (input: SignUpRequest) => {
     try {
-      const { data } = await signUpUser({
+      const { data } = await signUpUserMutation({
         variables: { input },
       });
 
@@ -19,13 +19,15 @@ export const useLogup = (onNext: () => void) => {
       }
       const { user, token } = data.userSignUp;
 
-      if (user && token != null) {
+      if (user != null && token != null) {
         SecureStorageService.set(SecureStorageServiceKeys.TOKEN, token);
         SecureStorageService.set(
           SecureStorageServiceKeys.USER_ID,
           (user as UserModel).id,
         );
         onNext();
+      } else {
+        throw new Error('Logup failed: no token received');
       }
     } catch (error: unknown) {
       console.log(error);

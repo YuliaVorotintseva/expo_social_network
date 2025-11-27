@@ -1,4 +1,5 @@
 import React, { FC } from 'react';
+import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import {
   View,
@@ -18,7 +19,8 @@ import { useLogin } from '../model/useLogin';
 
 import styles from '../../styles';
 
-export const LogInPage: FC = ({ navigation }: any) => {
+export const LogInPage: FC = () => {
+  const router = useRouter();
   const { login, error } = useLogin();
   const {
     control,
@@ -45,7 +47,9 @@ export const LogInPage: FC = ({ navigation }: any) => {
         <View style={styles.content}>
           <View>
             <Text style={styles.title}>Log in</Text>
-            <Text>You will be able to fully communicate</Text>
+            <Text style={styles.text}>
+              You will be able to fully communicate
+            </Text>
           </View>
           <View style={styles.formInputs}>
             <Controller
@@ -86,9 +90,9 @@ export const LogInPage: FC = ({ navigation }: any) => {
           </View>
           <View style={styles.formBtns}>
             <View style={styles.auth}>
-              <Text>No account?</Text>
+              <Text style={styles.text}>No account?</Text>
               <Pressable
-                onPress={() => navigation.navigate('logup')}
+                onPress={() => router.push('logup')}
                 style={styles.authBtn}
               >
                 <Text style={styles.authBtnText}>Register</Text>

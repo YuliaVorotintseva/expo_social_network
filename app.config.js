@@ -15,4 +15,7 @@ export default {
     sdkVersion: '51.0.0',
     plugins: ['expo-router'],
   },
+  android: {
+    hermes: false,
+  },
 };

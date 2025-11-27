@@ -9,13 +9,14 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: 'center',
-    alignItems: 'center',
     paddingHorizontal: 16,
     backgroundColor: '#FFFFFF',
+    width: screenWidth,
+    gap: 40,
   },
   title: {
     color: '#87B71F',
-    fontWeight: 400,
+    fontWeight: '400',
     fontSize: 32,
   },
   text: {
@@ -25,21 +26,23 @@ const styles = StyleSheet.create({
   formInputs: {
     justifyContent: 'center',
     gap: 16,
+    width: '100%',
   },
   label: {
     color: '#9B9B9B',
-    fontWeight: 600,
+    fontWeight: '600',
     fontSize: 14,
   },
   input: {
     borderBottomColor: '#9B9B9B',
     borderBottomWidth: 2,
     backgroundColor: '#FFFFFF',
-    color: '#9B9B9B',
+    color: '#131313',
     paddingTop: 12,
     paddingBottom: 16,
-    fontWeight: 400,
+    fontWeight: '400',
     fontSize: 16,
+    width: '100%',
   },
   formBtns: {
     position: 'absolute',
@@ -47,6 +50,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     gap: 20,
+    width: screenWidth,
   },
   auth: {
     flexDirection: 'row',
@@ -60,7 +64,7 @@ const styles = StyleSheet.create({
   confirmBtn: {
     width: (screenWidth / 100) * 92,
     height: 56,
-    borderRadius: 21,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -74,7 +78,7 @@ const styles = StyleSheet.create({
   },
   authBtnText: {
     color: '#87B71F',
-    fontWeight: 500,
+    fontWeight: '500',
     fontSize: 16,
   },
   error: {

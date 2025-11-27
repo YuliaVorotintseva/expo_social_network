@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import {
   Keyboard,
@@ -13,16 +14,14 @@ import {
 
 import { defaultSignUpValues, SignUpFormData } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
-import { SCREEN_NAMES } from '../../../../shared/config/screenNames';
 import { SignUpRequest } from '../../../../shared/types/api-types';
 import { useLogup } from '../model/useLogup';
 
 import styles from '../../styles';
 
-export const LogUpPage: FC = ({ navigation }: any) => {
-  const { logup, error } = useLogup(() =>
-    navigation.navigate(SCREEN_NAMES.SUCCESS),
-  );
+export const LogUpPage: FC = () => {
+  const router = useRouter();
+  const { logup, error } = useLogup(() => router.push('success'));
   const {
     control,
     handleSubmit,
@@ -45,7 +44,7 @@ export const LogUpPage: FC = ({ navigation }: any) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
+        <View style={styles.content}>
           <View>
             <Text style={styles.title}>Join us</Text>
             <Text>You will be able to fully communicate</Text>
@@ -102,10 +101,7 @@ export const LogUpPage: FC = ({ navigation }: any) => {
           <View style={styles.formBtns}>
             <View style={styles.auth}>
               <Text>Already have an account?</Text>
-              <Pressable
-                onPress={() => navigation.navigate('LogIn')}
-                style={styles.authBtn}
-              >
+              <Pressable onPress={() => router.back()} style={styles.authBtn}>
                 <Text style={styles.authBtnText}>Log in</Text>
               </Pressable>
             </View>

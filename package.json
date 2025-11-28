@@ -32,6 +32,7 @@
   "packageManager": "yarn@1.22.22",
   "dependencies": {
     "@apollo/client": "^4.0.9",
+    "@shopify/flash-list": "1.6.4",
     "axios": "^1.13.2",
     "expo": "~51.0.25",
     "expo-constants": "~16.0.2",

@@ -13,7 +13,23 @@ const httpLink = createHttpLink({
   uri: ENV.GRAPHQL_URL,
 });
 
-const cache = new InMemoryCache();
+const cache = new InMemoryCache({
+  typePolicies: {
+    Query: {
+      fields: {
+        posts: {
+          keyArgs: ['type'],
+          merge(existing = { data: [], pageInfo: null }, incoming) {
+            return {
+              ...incoming,
+              data: [...existing.data, ...incoming.data],
+            };
+          },
+        },
+      },
+    },
+  },
+});
 
 export const client = new ApolloClient({
   cache: cache,

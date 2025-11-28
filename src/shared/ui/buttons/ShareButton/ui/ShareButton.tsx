@@ -3,8 +3,6 @@ import { Pressable } from 'react-native';
 
 import { ShareIcon } from '../../../../icons/ShareIcon';
 
-import styles from './styles';
-
 export const ShareButton: FC = () => {
   const [isActive, setIsActive] = useState(false);
 
@@ -13,7 +11,7 @@ export const ShareButton: FC = () => {
   };
 
   return (
-    <Pressable onPress={handlePress} style={styles.btn}>
+    <Pressable onPress={handlePress}>
       <ShareIcon isActive={isActive} />
     </Pressable>
   );

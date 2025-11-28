@@ -1,6 +1,6 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { Text } from 'react-native';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ApolloProvider } from '@apollo/client/react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -12,53 +12,41 @@ import { AuthProvider } from '../shared/lib/AuthContext/AuthProvider';
 import { client } from '../shared/api/apollo/client/ApolloClient';
 import { useAuth } from '../shared/lib/AuthContext/useAuth';
 
-function AppContent() {
+function AppLayout() {
   const { isAuthenticated, switchIsAuthenticated } = useAuth();
-  const [isAuthChecked, setIsAuthChecked] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const checkAuth = async () => {
       const token = await SecureStorageService.get(
         SecureStorageServiceKeys.TOKEN,
       );
-      if (token) {
+      if (token && !isAuthenticated) {
         switchIsAuthenticated();
       }
-      setIsAuthChecked(true);
     };
     checkAuth();
   }, []);
 
-  if (!isAuthChecked) {
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace('(tabs)');
+    }
+  }, [isAuthenticated]);
+
+  if (!isAuthenticated) {
     return <Text>Loading...</Text>;
   }
 
   return (
     <Stack>
-      {isAuthenticated ? (
-        <>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen
-            name="profile"
-            options={{ title: 'Profile', headerShown: false }}
-          />
-        </>
-      ) : (
-        <>
-          <Stack.Screen
-            name="index"
-            options={{ title: 'Log In', headerShown: false }}
-          />
-          <Stack.Screen
-            name="logup"
-            options={{ title: 'Sign Up', headerShown: false }}
-          />
-          <Stack.Screen
-            name="success"
-            options={{ title: 'Success', headerShown: false }}
-          />
-        </>
-      )}
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="logup" options={{ headerShown: false }} />
+      <Stack.Screen name="success" options={{ headerShown: false }} />
+
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="profile" options={{ headerShown: false }} />
+      <Stack.Screen name="post" options={{ headerShown: false }} />
     </Stack>
   );
 }
@@ -68,7 +56,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ApolloProvider client={client}>
         <AuthProvider>
-          <AppContent />
+          <AppLayout />
         </AuthProvider>
       </ApolloProvider>
     </SafeAreaProvider>

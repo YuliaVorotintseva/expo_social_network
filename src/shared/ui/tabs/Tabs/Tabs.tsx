@@ -1,4 +1,5 @@
-import { useState, type FC } from 'react';
+import { type FC } from 'react';
+import { Pressable, Text, View } from 'react-native';
 
 import styles from './styles';
 
@@ -13,24 +14,29 @@ export type TabsProps = {
 };
 
 export const Tabs: FC<TabsProps> = ({ index, tabs, onChange }) => {
-  const [tabIndex, setTabIndex] = useState(index);
-
-  const onClick = (index: number) => {
-    setTabIndex(index);
-    onChange(index);
+  const onClick = (newIndex: number) => {
+    onChange(newIndex);
   };
 
   return (
-    <div style={styles.tabs}>
-      {tabs.map((tab, index) => (
-        <button
-          key={index}
-          style={index === tabIndex ? [styles.btn, styles.active] : styles.btn}
-          onClick={() => onClick(index)}
+    <View style={styles.tabs}>
+      {tabs.map((tab, i) => (
+        <Pressable
+          key={i}
+          style={i === index ? { ...styles.btn, ...styles.active } : styles.btn}
+          onPress={() => onClick(i)}
         >
-          {tab.content}
-        </button>
+          <Text
+            style={
+              i === index
+                ? { ...styles.btnText, ...styles.activeBtnText }
+                : styles.btnText
+            }
+          >
+            {tab.content}
+          </Text>
+        </Pressable>
       ))}
-    </div>
+    </View>
   );
 };

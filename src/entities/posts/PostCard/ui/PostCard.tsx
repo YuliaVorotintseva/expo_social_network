@@ -7,6 +7,7 @@ import { PostModel } from '../../../../shared/types/api-types';
 import styles from './styles';
 import LikeButton from '~/shared/ui/buttons/LikeButton';
 import ShareButton from '~/shared/ui/buttons/ShareButton';
+import { getFormatDate } from '~/shared/utils/getFormatDate';
 
 type PostCardProps = {
   post: PostModel;
@@ -22,7 +23,7 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
     >
       <View style={styles.header}>
         <Text>{post.title}</Text>
-        <Text>{post.createdAt}</Text>
+        <Text>{getFormatDate(post.createdAt)}</Text>
       </View>
       <View style={styles.img}>
         {post.mediaUrl ? <Image source={{ uri: post.mediaUrl }} /> : null}
@@ -35,10 +36,8 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
           <Text>{`${post.author.firstName} ${post.author.lastName?.at(0)}.`}</Text>
         </View>
         <View style={styles.btns}>
-          <View>
-            <LikeButton postId={post.id} />
-            <Text>{post.likesCount}</Text>
-          </View>
+          <LikeButton postId={post.id} />
+          <Text>{post.likesCount}</Text>
           <ShareButton />
         </View>
       </View>

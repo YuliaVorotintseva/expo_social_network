@@ -12,13 +12,6 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: '#ffffff',
           height: 70,
-          borderTopLeftRadius: 24,
-          borderTopRightRadius: 24,
-          elevation: 5,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: 0.25,
-          shadowRadius: 4,
         },
         headerShown: false,
       }}

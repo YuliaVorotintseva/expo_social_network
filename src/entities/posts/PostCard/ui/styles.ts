@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 24,
     paddingBottom: 32,
+    marginBottom: 4,
     width: screenWidth,
   },
   header: {

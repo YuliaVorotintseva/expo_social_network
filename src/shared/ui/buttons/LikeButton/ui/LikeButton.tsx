@@ -5,8 +5,6 @@ import { LikeIcon } from '~/shared/icons/LikeIcon';
 import { useLikePostMutation } from '../../../../api/graphql/posts/endpoints/like-post/__generated__/LikePost.mutation';
 import { useUnlikePostMutation } from '../../../../api/graphql/posts/endpoints/unlike-post/__generated__/UnlikePost.mutation';
 
-import styles from './styles';
-
 export const LikeButton: FC<{ postId: string }> = ({ postId }) => {
   const [isActive, setIsActive] = useState(false);
   const [likePostMutation] = useLikePostMutation();
@@ -26,7 +24,7 @@ export const LikeButton: FC<{ postId: string }> = ({ postId }) => {
   };
 
   return (
-    <Pressable onPress={handlePress} style={styles.btn}>
+    <Pressable onPress={handlePress}>
       <LikeIcon isActive={isActive} />
     </Pressable>
   );

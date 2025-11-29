@@ -1,17 +1,21 @@
 import { FC, useState } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { SafeAreaView, View, Text, Image, Pressable } from 'react-native';
+import { SafeAreaView, View, Text, Image } from 'react-native';
 
-import { useGetAllPostsQuery } from '../../../../shared/api/graphql/posts/endpoints/get-all-posts/__generated__/GetAllPosts.query';
-import { useGetInfoAboutMeQuery } from '../../../../shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
+import { useGetAllPostsQuery } from '~/shared/api/graphql/posts/endpoints/get-all-posts/__generated__/GetAllPosts.query';
+import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
+import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 import { Tabs } from '~/shared/ui/tabs/Tabs/Tabs';
 import PostCard from '~/entities/posts/PostCard';
+import Settings from '~/widgets/settings';
+import Header from '~/widgets/header';
 import Images from '~/shared/images';
-import { UserIcon } from '~/shared/icons/UserIcon';
+
 import styles from './styles';
 
 export const MainPage: FC = () => {
   const [isShowTop, setIsShowTop] = useState(false);
+  const { isSettingsOpen } = useSettings();
   const { data: user } = useGetInfoAboutMeQuery();
   const { data, loading, fetchMore } = useGetAllPostsQuery({
     variables: {
@@ -36,24 +40,19 @@ export const MainPage: FC = () => {
   };
 
   if (loading) {
-    return <Text>...Loading</Text>;
+    return (
+      <SafeAreaView style={styles.wrapper}>
+        <Text>...Loading</Text>
+      </SafeAreaView>
+    );
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+    <SafeAreaView style={styles.wrapper}>
       <View style={{ flex: 1, marginTop: 40 }}>
-        <View style={styles.header}>
-          <Text style={styles.headerText}>
-            {`Hello ${user?.userMe.firstName ? user.userMe.firstName : 'unknown'}!`}
-          </Text>
-          <Pressable style={styles.profileBtn}>
-            {user?.userMe.avatarUrl ? (
-              <Image source={{ uri: user.userMe.avatarUrl }} />
-            ) : (
-              <UserIcon />
-            )}
-          </Pressable>
-        </View>
+        <Header
+          title={`Hello ${user?.userMe.firstName ? user.userMe.firstName : 'unknown'}!`}
+        />
         <View style={{ flex: 1 }}>
           <View style={styles.tabs}>
             <Tabs
@@ -82,6 +81,7 @@ export const MainPage: FC = () => {
           )}
         </View>
       </View>
+      {isSettingsOpen && <Settings />}
     </SafeAreaView>
   );
 };

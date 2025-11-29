@@ -1,5 +1,4 @@
 import { Stack, useRouter } from 'expo-router';
-import { Text } from 'react-native';
 import { useEffect } from 'react';
 import { ApolloProvider } from '@apollo/client/react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -8,6 +7,7 @@ import {
   SecureStorageService,
   SecureStorageServiceKeys,
 } from '../shared/services/SecureStorageService';
+import { SettingsProvider } from '~/shared/lib/SettingsContext/SettingsProvider';
 import { AuthProvider } from '../shared/lib/AuthContext/AuthProvider';
 import { client } from '../shared/api/apollo/client/ApolloClient';
 import { useAuth } from '../shared/lib/AuthContext/useAuth';
@@ -31,12 +31,10 @@ function AppLayout() {
   useEffect(() => {
     if (isAuthenticated) {
       router.replace('(tabs)');
+    } else {
+      router.replace('/');
     }
   }, [isAuthenticated]);
-
-  if (!isAuthenticated) {
-    return <Text>Loading...</Text>;
-  }
 
   return (
     <Stack>
@@ -56,7 +54,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ApolloProvider client={client}>
         <AuthProvider>
-          <AppLayout />
+          <SettingsProvider>
+            <AppLayout />
+          </SettingsProvider>
         </AuthProvider>
       </ApolloProvider>
     </SafeAreaProvider>

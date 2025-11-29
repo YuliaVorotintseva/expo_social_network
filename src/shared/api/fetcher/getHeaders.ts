@@ -3,13 +3,10 @@ import {
   SecureStorageServiceKeys,
 } from '../../services/SecureStorageService';
 
-export const getHeaders = async (contentType: string = 'application/json') => {
+export const getHeaders = async () => {
   const token = await SecureStorageService.get(SecureStorageServiceKeys.TOKEN);
 
-  const headers: Record<string, string> = {
-    'Content-Type': contentType,
-    Accept: 'application/json',
-  };
+  const headers: Record<string, string> = {};
 
   if (token != null) {
     headers['Authorization'] = `Bearer ${token}`;

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { ImagePickerAsset } from 'expo-image-picker';
 
 import { ENV } from '../../config/env';
 import { getHeaders } from './getHeaders';
@@ -22,12 +23,21 @@ const getSignedUrl = async (
 
 const uploadFileToS3 = async (
   signedUrl: string,
-  file: File,
+  file: ImagePickerAsset,
+  type: string,
   onProgress: (progress: number) => void,
 ) => {
+  const formData = new FormData();
+  formData.append('file', {
+    uri: file.uri,
+    name: file.fileName,
+    type: file.type,
+  } as any);
+  formData.append('type', type);
+
   try {
-    await axios.put(signedUrl, file, {
-      headers: await getHeaders(file.type),
+    await axios.put(signedUrl, formData, {
+      headers: await getHeaders(),
       onUploadProgress: progressEvent => {
         if (progressEvent.total) {
           const percentCompleted = Math.round(
@@ -44,10 +54,10 @@ const uploadFileToS3 = async (
 
 export const getClearUrl = async (
   category: 'AVATARS' | 'POSTS',
-  file: File,
+  file: ImagePickerAsset,
   onProgress: (progress: number) => void,
 ) => {
-  const fileExtention = file.name.split('.').pop();
+  const fileExtention = file.fileName!.split('.').pop();
   const timestamp = Date.now();
   const randomStr = Math.random().toString(36).substring(2, 15);
   const fileName = `${category}/${timestamp}_${randomStr}.${fileExtention}`;
@@ -59,7 +69,7 @@ export const getClearUrl = async (
       throw new Error('Failed to get signed url');
     }
 
-    await uploadFileToS3(signedUrl, file, onProgress);
+    await uploadFileToS3(signedUrl, file, category, onProgress);
     return signedUrl.split('?')[0];
   } catch (error: unknown) {
     console.error('Error uploading file to S3: ', error);

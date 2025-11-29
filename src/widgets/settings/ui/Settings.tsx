@@ -8,12 +8,12 @@ import {
   SecureStorageServiceKeys,
 } from '~/shared/services/SecureStorageService';
 import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
+import { LightThemeIcon } from '~/shared/icons/LightThemeIcon';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 import { ExitIcon } from '~/shared/icons/ExitIcon';
 import { UserIcon } from '~/shared/icons/UserIcon';
 
 import styles from './styles';
-import { LightThemeIcon } from '~/shared/icons/LightThemeIcon';
 
 export const Settings: FC = () => {
   const router = useRouter();

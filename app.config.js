@@ -5,6 +5,7 @@ dotenv.config();
 export default {
   name: 'social_network_task_5',
   slug: 'social_network_task_5',
+  scheme: 'socialnetwork',
   platforms: ['ios', 'android'],
   newArchEnabled: true,
   extra: {

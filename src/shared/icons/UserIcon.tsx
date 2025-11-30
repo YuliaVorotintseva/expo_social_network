@@ -1,8 +1,8 @@
 import { FC } from 'react';
 import Svg, { Path, G, Defs, Rect, ClipPath } from 'react-native-svg';
 
-export const UserIcon: FC = () => (
-  <Svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+export const UserIcon: FC<{ width: number }> = ({ width }) => (
+  <Svg width={width} height={width} viewBox="0 0 24 24" fill="none">
     <G clipPath="url(#clip0_81_3749)">
       <Path
         d="M15.75 6C15.75 8.07107 14.071 9.75 12 9.75C9.9289 9.75 8.24996 8.07107 8.24996 6C8.24996 3.92893 9.9289 2.25 12 2.25C14.071 2.25 15.75 3.92893 15.75 6Z"

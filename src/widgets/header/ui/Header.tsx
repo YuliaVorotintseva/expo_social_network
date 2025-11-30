@@ -18,7 +18,7 @@ export const Header: FC<{ title: string }> = ({ title }) => {
         {user?.userMe.avatarUrl ? (
           <Image source={{ uri: user.userMe.avatarUrl }} />
         ) : (
-          <UserIcon />
+          <UserIcon width={24} />
         )}
       </Pressable>
     </View>

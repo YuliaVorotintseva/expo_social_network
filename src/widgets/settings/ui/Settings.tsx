@@ -50,7 +50,7 @@ export const Settings: FC = () => {
                     style={styles.avatar}
                   />
                 ) : (
-                  <UserIcon />
+                  <UserIcon width={24} />
                 )}
               </View>
               <View>
@@ -66,7 +66,7 @@ export const Settings: FC = () => {
 
             <View style={styles.options}>
               <Pressable onPress={handleGoToProfile} style={styles.option}>
-                <UserIcon />
+                <UserIcon width={24} />
                 <Text style={styles.optionText}>Profile</Text>
               </Pressable>
 

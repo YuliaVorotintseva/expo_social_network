@@ -38,7 +38,7 @@ export const EditPost: FC<EditPostProps> = ({ post, isModalOpen, onClose }) => {
       <SafeAreaView style={styles.wrapper}>
         <View style={styles.header}>
           <BackButton />
-          <Text>{post.title}</Text>
+          <Text>{post?.title}</Text>
           <Pressable
             onPress={onSubmit}
             style={[
@@ -63,7 +63,7 @@ export const EditPost: FC<EditPostProps> = ({ post, isModalOpen, onClose }) => {
           </Pressable>
         </View>
         <Text style={styles.createdAt}>
-          {getFormatDate(post.createdAt ?? '')}
+          {post?.createdAt ? getFormatDate(post?.createdAt ?? '') : null}
         </Text>
         <View style={styles.content}>
           <Pressable style={styles.uploadImgArea} onPress={pickImage}>

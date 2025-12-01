@@ -11,8 +11,10 @@ type EditPostFormData = {
   post: string;
 };
 
-export const useEditPostActions = (post: PostModel) => {
-  const [mediaUrl, setMediaUrl] = useState<string>(post.mediaUrl);
+export const useEditPostActions = (currentPost: PostModel) => {
+  const [mediaUrl, setMediaUrl] = useState<string | null>(
+    currentPost?.mediaUrl,
+  );
   const [updatePostMutation, { error }] = useUpdatePostMutation();
   const {
     control,
@@ -20,8 +22,8 @@ export const useEditPostActions = (post: PostModel) => {
     formState: { isDirty, isSubmitting },
   } = useForm<EditPostFormData>({
     defaultValues: {
-      title: post.title,
-      post: post.description,
+      title: currentPost?.title ?? '',
+      post: currentPost?.description ?? '',
     },
     mode: 'onBlur',
   });
@@ -49,7 +51,7 @@ export const useEditPostActions = (post: PostModel) => {
     try {
       const postData: EditPostRequest = {
         mediaUrl,
-        id: post.id,
+        id: currentPost?.id,
         title: input.title,
         description: input.post,
       };

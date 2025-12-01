@@ -52,7 +52,7 @@ export const OpenPostPage: FC<OpenPostPageProps> = ({ postId }) => {
               isLiked={data?.post.isLiked ?? false}
             />
             <Text>{data?.post.likesCount}</Text>
-            <ShareButton />
+            <ShareButton postId={data?.post.id ?? ''} />
           </View>
         </View>
       </View>

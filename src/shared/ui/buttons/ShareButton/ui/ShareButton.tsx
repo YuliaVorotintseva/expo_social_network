@@ -1,12 +1,15 @@
 import { FC, useState } from 'react';
 import { Pressable } from 'react-native';
+import * as Sharing from 'expo-sharing';
 
-import { ShareIcon } from '../../../../icons/ShareIcon';
+import { ShareIcon } from '~/shared/icons/ShareIcon';
+import { ENV } from '~/shared/config/env';
 
-export const ShareButton: FC = () => {
+export const ShareButton: FC<{ postId: string }> = ({ postId }) => {
   const [isActive, setIsActive] = useState(false);
 
-  const handlePress = () => {
+  const handlePress = async () => {
+    await Sharing.shareAsync(`${ENV.REQUEST_URL}/post/${postId}`);
     setIsActive(prev => !prev);
   };
 

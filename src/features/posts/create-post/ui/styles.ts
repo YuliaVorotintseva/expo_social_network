@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F4F5F4',
     borderColor: '#87B71F',
+    borderStyle: 'dashed',
     borderRadius: 24,
     borderWidth: 2,
     width: (screenWidth / 100) * 92,

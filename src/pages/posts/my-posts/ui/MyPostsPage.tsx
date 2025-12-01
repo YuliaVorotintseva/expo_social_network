@@ -4,24 +4,46 @@ import { Image, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useFindMyPostsQuery } from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
+import { useDeletePostMutation } from '~/shared/api/graphql/posts/endpoints/delete-post/__generated__/DeletePost.mutation';
 import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 import { CreatePost } from '~/features/posts/create-post/ui/CreatePost';
+import { PostModel } from '~/shared/types/api-types';
 import CreateButton from '~/shared/ui/buttons/CreateButton';
-import PostCard from '~/entities/posts/PostCard';
 import Settings from '~/widgets/settings';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
 
 import styles from './styles';
+import MyPostCard from '~/entities/posts/MyPost';
+import EditPost from '~/features/posts/edit-post';
 
 export const MyPostsPage: FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [updatedPost, setUpdatedPost] = useState<PostModel | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const { isSettingsOpen } = useSettings();
+  const [deletePostMutation] = useDeletePostMutation();
   const { data, loading, fetchMore } = useFindMyPostsQuery({
     variables: {
       limit: 10,
     },
   });
+
+  const handleDelete = async (id: string) => {
+    try {
+      const response = await deletePostMutation({
+        variables: { input: { id } },
+      });
+      if (!response.data?.postDelete.ok) {
+        throw response.error;
+      }
+    } catch (error: any) {
+      console.error(
+        'An error occurred while deleting the post: ',
+        error.message,
+      );
+    }
+  };
 
   const onEndReached = () => {
     const { myPosts } = data || {};
@@ -54,7 +76,16 @@ export const MyPostsPage: FC = () => {
             <FlashList
               data={data.myPosts.data}
               estimatedItemSize={364}
-              renderItem={({ item }) => <PostCard post={item} />}
+              renderItem={({ item }) => (
+                <MyPostCard
+                  onDelete={() => handleDelete(item.id)}
+                  onPress={() => {
+                    setUpdatedPost(item);
+                    setIsEditModalOpen(true);
+                  }}
+                  post={item}
+                />
+              )}
               keyExtractor={item => item.id}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.5}
@@ -66,10 +97,15 @@ export const MyPostsPage: FC = () => {
             <Text>You haven't posted any posts yet</Text>
           </View>
         )}
-        <CreateButton onOpen={() => setIsModalOpen(true)} />
+        <CreateButton onOpen={() => setIsCreateModalOpen(true)} />
         <CreatePost
-          isModalOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
+          isModalOpen={isCreateModalOpen}
+          onClose={() => setIsCreateModalOpen(false)}
+        />
+        <EditPost
+          isModalOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          post={updatedPost!}
         />
       </View>
       {isSettingsOpen && <Settings />}

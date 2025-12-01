@@ -71,6 +71,7 @@ const styles = StyleSheet.create({
   confirmBtn: {
     position: 'absolute',
     right: 0,
+    borderBottomWidth: 2,
   },
   confirmBtnText: {
     fontSize: 16,

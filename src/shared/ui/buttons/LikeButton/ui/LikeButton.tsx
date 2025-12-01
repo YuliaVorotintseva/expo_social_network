@@ -1,17 +1,19 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { Pressable } from 'react-native';
 
 import { LikeIcon } from '~/shared/icons/LikeIcon';
 import { useLikePostMutation } from '../../../../api/graphql/posts/endpoints/like-post/__generated__/LikePost.mutation';
 import { useUnlikePostMutation } from '../../../../api/graphql/posts/endpoints/unlike-post/__generated__/UnlikePost.mutation';
 
-export const LikeButton: FC<{ postId: string }> = ({ postId }) => {
-  const [isActive, setIsActive] = useState(false);
+export const LikeButton: FC<{ postId: string; isLiked: boolean }> = ({
+  postId,
+  isLiked,
+}) => {
   const [likePostMutation] = useLikePostMutation();
   const [unlikePostMutation] = useUnlikePostMutation();
 
   const handlePress = () => {
-    if (isActive) {
+    if (isLiked) {
       unlikePostMutation({
         variables: { input: { id: postId } },
       });
@@ -20,12 +22,11 @@ export const LikeButton: FC<{ postId: string }> = ({ postId }) => {
         variables: { input: { id: postId } },
       });
     }
-    setIsActive(prev => !prev);
   };
 
   return (
     <Pressable onPress={handlePress}>
-      <LikeIcon isActive={isActive} />
+      <LikeIcon isLiked={isLiked} />
     </Pressable>
   );
 };

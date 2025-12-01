@@ -1,0 +1,5 @@
+mutation UpdatePost($input: EditPostRequest!) {
+  postEdit(input: $input) {
+    ...PostFragment
+  }
+}

@@ -36,7 +36,7 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
           <Text>{`${post.author.firstName} ${post.author.lastName?.at(0)}.`}</Text>
         </View>
         <View style={styles.btns}>
-          <LikeButton postId={post.id} />
+          <LikeButton postId={post.id} isLiked={post.isLiked} />
           <Text>{post.likesCount}</Text>
           <ShareButton />
         </View>

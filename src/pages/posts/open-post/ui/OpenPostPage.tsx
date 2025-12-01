@@ -47,7 +47,10 @@ export const OpenPostPage: FC<OpenPostPageProps> = ({ postId }) => {
             <Text>{`${data?.post.author.firstName} ${data?.post.author.lastName?.at(0)}.`}</Text>
           </View>
           <View style={styles.btns}>
-            <LikeButton postId={data?.post.id ?? ''} />
+            <LikeButton
+              postId={data?.post.id ?? ''}
+              isLiked={data?.post.isLiked ?? false}
+            />
             <Text>{data?.post.likesCount}</Text>
             <ShareButton />
           </View>

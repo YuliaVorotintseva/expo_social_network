@@ -3,9 +3,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
 import { useUpdateUserMutation } from '~/shared/api/graphql/users/endpoints/update-user/__generated__/UpdateUser.mutation';
 import { EditProfileRequest, GenderType } from '~/shared/types/api-types';
-import { useFileUpload } from '~/shared/api/fetcher/useFileUpload';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { getClearUrl } from '~/shared/api/fetcher/getClearUrl';
 
 export type ProfilePageFormData = {
   birthDate?: string;
@@ -19,7 +19,6 @@ export type ProfilePageFormData = {
 };
 
 export const useEditProfileActions = () => {
-  const { uploadFile } = useFileUpload();
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
   const [avatarUrl, setAvatarUrl] = useState<string>(
@@ -58,7 +57,7 @@ export const useEditProfileActions = () => {
     });
 
     if (!result.canceled) {
-      const clearUrl = await uploadFile(result.assets[0], 'AVATARS');
+      const clearUrl = await getClearUrl('AVATARS', result.assets[0]);
       setAvatarUrl(clearUrl);
     }
   };

@@ -32,6 +32,10 @@ const styles = StyleSheet.create({
     height: 166,
     borderRadius: 24,
   },
+  uploadIcon: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   label: {
     color: '#9B9B9B',
     fontWeight: '600',

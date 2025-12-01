@@ -16,8 +16,8 @@ const getSignedUrl = async (
       },
     );
     return response.data;
-  } catch (error: unknown) {
-    console.error('Error getting signed URL: ', error);
+  } catch (error: any) {
+    console.error('Error getting signed URL: ', error.message);
   }
 };
 
@@ -25,7 +25,6 @@ const uploadFileToS3 = async (
   signedUrl: string,
   file: ImagePickerAsset,
   type: string,
-  onProgress: (progress: number) => void,
 ) => {
   const formData = new FormData();
   formData.append('file', {
@@ -38,24 +37,15 @@ const uploadFileToS3 = async (
   try {
     await axios.put(signedUrl, formData, {
       headers: await getHeaders(),
-      onUploadProgress: progressEvent => {
-        if (progressEvent.total) {
-          const percentCompleted = Math.round(
-            (progressEvent.loaded * 100) / progressEvent.total,
-          );
-          onProgress(percentCompleted);
-        }
-      },
     });
-  } catch (error: unknown) {
-    console.error('Failed uploading file to S3: ', error);
+  } catch (error: any) {
+    console.error('Failed uploading file to S3: ', error.message);
   }
 };
 
 export const getClearUrl = async (
   category: 'AVATARS' | 'POSTS',
   file: ImagePickerAsset,
-  onProgress: (progress: number) => void,
 ) => {
   const fileExtention = file.fileName!.split('.').pop();
   const timestamp = Date.now();
@@ -69,9 +59,12 @@ export const getClearUrl = async (
       throw new Error('Failed to get signed url');
     }
 
-    await uploadFileToS3(signedUrl, file, category, onProgress);
+    await uploadFileToS3(signedUrl, file, category);
     return signedUrl.split('?')[0];
-  } catch (error: unknown) {
-    console.error('Error uploading file to S3: ', error);
+  } catch (error: any) {
+    console.error(
+      'Error occurred while downloading the file to S3: ',
+      error.message,
+    );
   }
 };

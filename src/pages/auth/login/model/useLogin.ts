@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { SignInRequest } from '../../../../shared/types/api-types';
 import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';
 import { useSignInUserMutation } from '../../../../shared/api/graphql/users/endpoints/sign-in/__generated__/SignInUser.mutation';
-import { SCREEN_NAMES } from '~/shared/config/screenNames';
 
 export const useLogin = () => {
   const router = useRouter();
@@ -27,7 +26,7 @@ export const useLogin = () => {
 
       await setToken(token);
       setIsAuthenticated(true);
-      router.replace(SCREEN_NAMES.TABS);
+      router.replace('(tabs)');
     } catch (error: unknown) {
       console.error(error);
     }

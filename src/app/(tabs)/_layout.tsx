@@ -4,7 +4,6 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { FavoritesIcon } from '../../shared/icons/FavoritesIcon';
 import { MyPostsIcon } from '../../shared/icons/MyPostsIcon';
 import { MainIcon } from '../../shared/icons/MainIcon';
-import { SCREEN_NAMES } from '~/shared/config/screenNames';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 
 const LoadingScreen = () => (
@@ -35,7 +34,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen
-        name={SCREEN_NAMES.MAIN}
+        name="index"
         options={{
           title: 'Main',
           tabBarIcon: ({ focused }: any) => {
@@ -55,7 +54,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name={SCREEN_NAMES.FAVORITES}
+        name="favorites"
         options={{
           title: 'Favorites',
           tabBarIcon: ({ focused }: any) => {
@@ -75,7 +74,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name={SCREEN_NAMES.MY_POSTS}
+        name="my-posts"
         options={{
           title: 'My posts',
           tabBarIcon: ({ focused }: any) => {

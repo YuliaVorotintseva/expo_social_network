@@ -8,7 +8,7 @@ import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';
 import styles from './styles';
 
 export const SuccessfulRegistrationPage = () => {
-  const { switchIsAuthenticated } = useAuth();
+  const { setIsAuthenticated } = useAuth();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -19,7 +19,10 @@ export const SuccessfulRegistrationPage = () => {
           You have been registered!
         </Text>
       </View>
-      <Pressable onPress={switchIsAuthenticated} style={styles.startBtn}>
+      <Pressable
+        onPress={() => setIsAuthenticated(true)}
+        style={styles.startBtn}
+      >
         <Text style={styles.startBtnText}>Continue</Text>
       </Pressable>
     </SafeAreaView>

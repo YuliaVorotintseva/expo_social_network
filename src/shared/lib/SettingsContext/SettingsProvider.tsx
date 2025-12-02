@@ -9,12 +9,8 @@ type SettingsProviderProps = {
 export const SettingsProvider: FC<SettingsProviderProps> = ({ children }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 
-  const switchIsSettingsOpen = () => {
-    setIsSettingsOpen(prev => !prev);
-  };
-
   return (
-    <SettingsContext.Provider value={{ isSettingsOpen, switchIsSettingsOpen }}>
+    <SettingsContext.Provider value={{ isSettingsOpen, setIsSettingsOpen }}>
       {children}
     </SettingsContext.Provider>
   );

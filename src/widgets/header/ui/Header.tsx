@@ -9,12 +9,15 @@ import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 
 export const Header: FC<{ title: string }> = ({ title }) => {
   const { data: user } = useGetInfoAboutMeQuery();
-  const { switchIsSettingsOpen } = useSettings();
+  const { setIsSettingsOpen } = useSettings();
 
   return (
     <View style={styles.header}>
       <Text style={styles.headerText}>{title}</Text>
-      <Pressable style={styles.profileBtn} onPress={switchIsSettingsOpen}>
+      <Pressable
+        style={styles.profileBtn}
+        onPress={() => setIsSettingsOpen(true)}
+      >
         {user?.userMe.avatarUrl ? (
           <Image source={{ uri: user.userMe.avatarUrl }} />
         ) : (

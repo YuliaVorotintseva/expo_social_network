@@ -1,12 +1,10 @@
-import { SignUpRequest, UserModel } from '../../../../shared/types/api-types';
+import { useAuth } from '~/shared/lib/AuthContext/useAuth';
+import { SignUpRequest } from '../../../../shared/types/api-types';
 import { useSignUpUserMutation } from '../../../../shared/api/graphql/users/endpoints/sign-up/__generated__/SignUpUser.mutation';
-import {
-  SecureStorageService,
-  SecureStorageServiceKeys,
-} from '../../../../shared/services/SecureStorageService';
 
 export const useLogup = (onNext: () => void) => {
   const [signUpUserMutation, { loading, error }] = useSignUpUserMutation();
+  const { setToken } = useAuth();
 
   const logup = async (input: SignUpRequest) => {
     try {
@@ -20,11 +18,7 @@ export const useLogup = (onNext: () => void) => {
       const { user, token } = data.userSignUp;
 
       if (user != null && token != null) {
-        SecureStorageService.set(SecureStorageServiceKeys.TOKEN, token);
-        SecureStorageService.set(
-          SecureStorageServiceKeys.USER_ID,
-          (user as UserModel).id,
-        );
+        await setToken(token);
         onNext();
       } else {
         throw new Error('Logup failed: no token received');

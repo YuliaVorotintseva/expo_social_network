@@ -1,9 +1,11 @@
 export const SCREEN_NAMES = {
-  LOG_IN: 'LogIn',
-  LOG_UP: 'LogUp',
-  SUCCESS: 'SuccessfulRegistration',
-  MAIN: 'Main',
-  PROFILE: 'Profile',
-  FAVORITES: 'Favorites',
-  MY_POSTS: 'MyPosts',
+  MAIN: 'index',
+  LOG_UP: 'logup',
+  SUCCESS: 'success',
+  PROFILE: 'profile',
+  FAVORITES: 'favorites',
+  MY_POSTS: 'my-posts',
+  POST: 'post',
+  DYNAMIC_ID: '[id]',
+  TABS: '(tabs)',
 } as const;

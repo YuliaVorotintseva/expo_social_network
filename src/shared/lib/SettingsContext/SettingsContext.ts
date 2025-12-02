@@ -2,7 +2,7 @@ import { createContext } from 'react';
 
 interface SettingsContextType {
   isSettingsOpen: boolean;
-  switchIsSettingsOpen: () => void;
+  setIsSettingsOpen: (value: boolean) => void;
 }
 
 export const SettingsContext = createContext<SettingsContextType | null>(null);

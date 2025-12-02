@@ -3,10 +3,6 @@ import { useRouter } from 'expo-router';
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
-import {
-  SecureStorageService,
-  SecureStorageServiceKeys,
-} from '~/shared/services/SecureStorageService';
 import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 import { LightThemeIcon } from '~/shared/icons/LightThemeIcon';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
@@ -17,19 +13,19 @@ import styles from './styles';
 
 export const Settings: FC = () => {
   const router = useRouter();
-  const { switchIsAuthenticated } = useAuth();
-  const { isSettingsOpen, switchIsSettingsOpen } = useSettings();
+  const { logout } = useAuth();
+  const { isSettingsOpen, setIsSettingsOpen } = useSettings();
   const { data: user } = useGetInfoAboutMeQuery();
 
   const handleGoToProfile = () => {
+    setIsSettingsOpen(false);
     router.replace('profile');
-    switchIsSettingsOpen();
   };
 
+  const handleOnClose = () => setIsSettingsOpen(false);
+
   const handleLogout = async () => {
-    await SecureStorageService.remove(SecureStorageServiceKeys.TOKEN);
-    switchIsAuthenticated();
-    switchIsSettingsOpen();
+    await logout();
   };
 
   return (
@@ -37,9 +33,9 @@ export const Settings: FC = () => {
       animationType="fade"
       transparent={true}
       visible={isSettingsOpen}
-      onRequestClose={switchIsSettingsOpen}
+      onRequestClose={handleOnClose}
     >
-      <Pressable style={styles.modalOverlay} onPress={switchIsSettingsOpen}>
+      <Pressable style={styles.modalOverlay} onPress={handleOnClose}>
         <View style={styles.modalContent}>
           <View style={styles.profileSettings}>
             <View style={styles.userInfo}>

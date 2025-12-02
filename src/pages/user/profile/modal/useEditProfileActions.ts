@@ -5,9 +5,17 @@ import { useUpdateUserMutation } from '~/shared/api/graphql/users/endpoints/upda
 import { EditProfileRequest, GenderType } from '~/shared/types/api-types';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { getClearUrl } from '~/shared/api/fetcher/getClearUrl';
+import { deleteFile } from '~/shared/api/fetcher/deleteFile';
+import { getSignedUrl } from '~/shared/api/fetcher/getSignedUrl';
+import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
 
-export type ProfilePageFormData = {
+type AvatarFile = {
+  file: ImagePicker.ImagePickerAsset;
+  signedUrl: string;
+  clearUrl: string;
+};
+
+type ProfilePageFormData = {
   birthDate?: string;
   country?: string;
   email: string;
@@ -19,11 +27,10 @@ export type ProfilePageFormData = {
 };
 
 export const useEditProfileActions = () => {
+  const [customError, setCustomError] = useState<string | null>(null);
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
-  const [avatarUrl, setAvatarUrl] = useState<string>(
-    data?.userMe.avatarUrl ?? '',
-  );
+  const [avatarFile, setAvatarFile] = useState<AvatarFile | null>(null);
   const {
     control,
     handleSubmit,
@@ -57,15 +64,29 @@ export const useEditProfileActions = () => {
     });
 
     if (!result.canceled) {
-      const clearUrl = await getClearUrl('AVATARS', result.assets[0]);
-      setAvatarUrl(clearUrl);
+      const signedUrl = await getSignedUrl(result.assets[0], 'AVATARS');
+
+      if (!signedUrl) {
+        throw new Error('Error occured while getting signed URL');
+      }
+
+      const clearUrl = signedUrl.split('?')[0];
+      setAvatarFile({
+        file: result.assets[0],
+        signedUrl,
+        clearUrl,
+      });
     }
   };
 
   const onSubmit = handleSubmit(async input => {
     try {
+      if (!!avatarFile && !!avatarFile.file) {
+        await uploadFileToS3(avatarFile.file, avatarFile.signedUrl);
+      }
+
       const userData: EditProfileRequest = {
-        avatarUrl,
+        avatarUrl: avatarFile?.clearUrl,
         firstName: input.firstName,
         lastName: input.lastName,
         middleName: input.middleName,
@@ -75,14 +96,23 @@ export const useEditProfileActions = () => {
         phone: input.phone,
         country: input.country,
       };
+
       const response = await updateUserMutation({
         variables: {
           input: userData,
         },
       });
-      if (response.data?.userEditProfile.user) reset();
-    } catch (error: unknown) {
-      console.error(error);
+
+      if (response.data?.userEditProfile.user) {
+        reset();
+      }
+    } catch (error: any) {
+      if (!!avatarFile && !!avatarFile.file) {
+        await deleteFile(avatarFile.clearUrl, 'AVATARS');
+      }
+
+      setCustomError(error.errors[0].extensions.errors[0].errors);
+      console.error(JSON.stringify(error, null, 2));
     }
   });
 
@@ -92,6 +122,7 @@ export const useEditProfileActions = () => {
     isSubmitting,
     pickImage,
     onSubmit,
-    avatarUrl,
+    avatarUrl: avatarFile?.clearUrl,
+    error: customError,
   };
 };

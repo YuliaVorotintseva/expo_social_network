@@ -33,7 +33,6 @@
   "dependencies": {
     "@apollo/client": "^4.0.9",
     "@shopify/flash-list": "1.6.4",
-    "axios": "^1.13.2",
     "date-fns": "^4.1.0",
     "expo": "~51.0.25",
     "expo-constants": "~16.0.2",

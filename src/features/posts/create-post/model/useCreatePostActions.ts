@@ -4,7 +4,15 @@ import * as ImagePicker from 'expo-image-picker';
 import { useCreatePostMutation } from '~/shared/api/graphql/posts/endpoints/create-post/__generated__/CreatePost.mutation';
 import { useForm } from 'react-hook-form';
 import { CreatePostRequest } from '~/shared/types/api-types';
-import { getClearUrl } from '~/shared/api/fetcher/getClearUrl';
+import { deleteFile } from '~/shared/api/fetcher/deleteFile';
+import { getSignedUrl } from '~/shared/api/fetcher/getSignedUrl';
+import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
+
+type MediaFile = {
+  file: ImagePicker.ImagePickerAsset;
+  signedUrl: string;
+  clearUrl: string;
+};
 
 type CreatePostFormData = {
   title: string;
@@ -12,8 +20,9 @@ type CreatePostFormData = {
 };
 
 export const useCreatePostActions = () => {
-  const [mediaUrl, setMediaUrl] = useState<string>('');
-  const [createPostMutation, { error }] = useCreatePostMutation();
+  const [mediaFile, setMediaFile] = useState<MediaFile | null>(null);
+  const [customError, setCustomError] = useState<string | null>(null);
+  const [createPostMutation] = useCreatePostMutation();
   const {
     control,
     handleSubmit,
@@ -40,35 +49,53 @@ export const useCreatePostActions = () => {
     });
 
     if (!result.canceled) {
-      const clearUrl = await getClearUrl('POSTS', result.assets[0]);
-      setMediaUrl(clearUrl);
+      const signedUrl = await getSignedUrl(result.assets[0], 'POSTS');
+
+      if (!signedUrl) {
+        throw new Error('Error occured while getting signed URL');
+      }
+
+      const clearUrl = signedUrl.split('?')[0];
+      setMediaFile({
+        file: result.assets[0],
+        signedUrl,
+        clearUrl,
+      });
     }
   };
 
   const onSubmit = handleSubmit(async input => {
     try {
-      const postData: CreatePostRequest = {
-        title: input.title,
-        description: input.post,
-        mediaUrl,
-      };
-      await createPostMutation({
-        variables: {
-          input: postData,
-        },
-      });
-    } catch (error: unknown) {
-      console.error(error);
+      if (!!mediaFile && !!mediaFile.file) {
+        await uploadFileToS3(mediaFile.file, mediaFile.signedUrl);
+
+        await createPostMutation({
+          variables: {
+            input: {
+              title: input.title.trim(),
+              description: input.post.trim(),
+              mediaUrl: mediaFile.clearUrl.trim(),
+            } as CreatePostRequest,
+          },
+        });
+      }
+    } catch (error: any) {
+      if (!!mediaFile && !!mediaFile.file) {
+        await deleteFile(mediaFile.clearUrl, 'POSTS');
+      }
+
+      setCustomError(error.errors[0].extensions.errors[0].errors);
+      console.error(JSON.stringify(error, null, 2));
     }
   });
 
   return {
     onSubmit,
     pickImage,
-    mediaUrl,
+    mediaUrl: mediaFile?.clearUrl,
     control,
     isDirty,
     isSubmitting,
-    error,
+    error: customError,
   };
 };

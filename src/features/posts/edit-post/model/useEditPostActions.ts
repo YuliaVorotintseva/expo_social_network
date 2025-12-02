@@ -4,18 +4,28 @@ import * as ImagePicker from 'expo-image-picker';
 
 import { useUpdatePostMutation } from '~/shared/api/graphql/posts/endpoints/update-post/__generated__/UpdatePost.mutation';
 import { EditPostRequest, PostModel } from '~/shared/types/api-types';
-import { getClearUrl } from '~/shared/api/fetcher/getClearUrl';
+import { deleteFile } from '~/shared/api/fetcher/deleteFile';
+import { getSignedUrl } from '~/shared/api/fetcher/getSignedUrl';
+import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
+
+type MediaFile = {
+  file: ImagePicker.ImagePickerAsset | null;
+  signedUrl: string;
+  clearUrl: string;
+};
 
 type EditPostFormData = {
   title: string;
   post: string;
 };
 
-export const useEditPostActions = (currentPost: PostModel) => {
-  const [mediaUrl, setMediaUrl] = useState<string | null>(
-    currentPost?.mediaUrl,
-  );
-  const [updatePostMutation, { error }] = useUpdatePostMutation();
+export const useEditPostActions = (
+  currentPost: PostModel,
+  onClose: () => void,
+) => {
+  const [customError, setCustomError] = useState<string | null>(null);
+  const [mediaFile, setMediaFile] = useState<MediaFile>();
+  const [updatePostMutation] = useUpdatePostMutation();
   const {
     control,
     handleSubmit,
@@ -42,36 +52,58 @@ export const useEditPostActions = (currentPost: PostModel) => {
     });
 
     if (!result.canceled) {
-      const clearUrl = await getClearUrl('POSTS', result.assets[0]);
-      setMediaUrl(clearUrl);
+      const signedUrl = await getSignedUrl(result.assets[0], 'POSTS');
+
+      if (!signedUrl) {
+        throw new Error('Error occured while getting signed URL');
+      }
+
+      const clearUrl = signedUrl.split('?')[0];
+      setMediaFile({
+        file: result.assets[0],
+        signedUrl,
+        clearUrl,
+      });
     }
   };
 
   const onSubmit = handleSubmit(async input => {
     try {
+      if (!!mediaFile && !!mediaFile.file) {
+        await uploadFileToS3(mediaFile.file, mediaFile.signedUrl);
+      }
+
       const postData: EditPostRequest = {
-        mediaUrl,
+        mediaUrl: mediaFile?.clearUrl,
         id: currentPost?.id,
         title: input.title,
         description: input.post,
       };
+
       await updatePostMutation({
         variables: {
           input: postData,
         },
       });
-    } catch (error: unknown) {
-      console.error(error);
+
+      onClose();
+    } catch (error: any) {
+      if (!!mediaFile && !!mediaFile.file) {
+        await deleteFile(mediaFile.clearUrl, 'POSTS');
+      }
+
+      setCustomError(error.errors[0].extensions.errors[0].errors);
+      console.error(JSON.stringify(error, null, 2));
     }
   });
 
   return {
     onSubmit,
     pickImage,
-    mediaUrl,
+    mediaUrl: mediaFile?.clearUrl,
     control,
     isDirty,
     isSubmitting,
-    error,
+    error: customError,
   };
 };

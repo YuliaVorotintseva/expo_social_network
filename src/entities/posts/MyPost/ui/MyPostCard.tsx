@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { Swipeable } from 'react-native-gesture-handler';
 
 import { PostModel } from '~/shared/types/api-types';
@@ -28,8 +28,6 @@ export const MyPostCard: FC<MyPostCardProps> = ({
     overshootRight={false}
     rightThreshold={40}
   >
-    <TouchableOpacity onPress={onPress}>
-      <PostCard post={post} />
-    </TouchableOpacity>
+    <PostCard post={post} onPress={onPress} />
   </Swipeable>
 );

@@ -1,7 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { ApolloProvider } from '@apollo/client/react';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import {
   SecureStorageService,
@@ -51,7 +51,7 @@ function AppLayout() {
 
 export default function RootLayout() {
   return (
-    <SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <ApolloProvider client={client}>
         <AuthProvider>
           <SettingsProvider>
@@ -59,6 +59,6 @@ export default function RootLayout() {
           </SettingsProvider>
         </AuthProvider>
       </ApolloProvider>
-    </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

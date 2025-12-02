@@ -23,8 +23,15 @@ import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
 import styles from './styles';
 
 export const ProfilePage: FC = () => {
-  const { control, isDirty, isSubmitting, pickImage, onSubmit, avatarUrl } =
-    useEditProfileActions();
+  const {
+    control,
+    isDirty,
+    isSubmitting,
+    pickImage,
+    onSubmit,
+    avatarUrl,
+    error,
+  } = useEditProfileActions();
   const [selected, setSelected] = useState<GenderType>('MALE');
 
   return (
@@ -241,6 +248,7 @@ export const ProfilePage: FC = () => {
               />
             </View>
           </View>
+          <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
         </ScrollView>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

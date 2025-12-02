@@ -1,4 +1,5 @@
 import { FC, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { SafeAreaView, View, Text, Image } from 'react-native';
 
@@ -14,6 +15,7 @@ import Images from '~/shared/images';
 import styles from './styles';
 
 export const MainPage: FC = () => {
+  const router = useRouter();
   const [isShowTop, setIsShowTop] = useState(false);
   const { isSettingsOpen } = useSettings();
   const { data: user } = useGetInfoAboutMeQuery();
@@ -67,7 +69,12 @@ export const MainPage: FC = () => {
                 key={isShowTop ? 'TOP' : 'NEW'}
                 data={data.posts.data}
                 estimatedItemSize={364}
-                renderItem={({ item }) => <PostCard post={item} />}
+                renderItem={({ item }) => (
+                  <PostCard
+                    post={item}
+                    onPress={() => router.push(`/post/${item.id}`)}
+                  />
+                )}
                 keyExtractor={item => item.id}
                 onEndReached={onEndReached}
                 onEndReachedThreshold={0.5}

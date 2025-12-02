@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, View, Image } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
@@ -13,6 +14,7 @@ import Images from '~/shared/images';
 import styles from './styles';
 
 export const FavoritePostsPage: FC = () => {
+  const router = useRouter();
   const { isSettingsOpen } = useSettings();
   const { data, loading, fetchMore } = useFindFavoritesPostsQuery({
     variables: {
@@ -51,7 +53,12 @@ export const FavoritePostsPage: FC = () => {
             <FlashList
               data={data.favouritePosts.data}
               estimatedItemSize={364}
-              renderItem={({ item }) => <PostCard post={item} />}
+              renderItem={({ item }) => (
+                <PostCard
+                  post={item}
+                  onPress={() => router.push(`/post/${item.id}`)}
+                />
+              )}
               keyExtractor={item => item.id}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.5}

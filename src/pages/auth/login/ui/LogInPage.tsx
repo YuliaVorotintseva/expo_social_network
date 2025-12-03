@@ -28,7 +28,7 @@ export const LogInPage: FC = () => {
     formState: { isDirty, isSubmitting },
   } = useForm<SignInFormData>({
     defaultValues: defaultSignInValues,
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const onSubmit = handleSubmit(async (input: SignInRequest) => {
@@ -87,8 +87,8 @@ export const LogInPage: FC = () => {
                 />
               )}
             />
-            {!!error && <Text style={styles.error}>{error.message}</Text>}
           </View>
+          <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
           <View style={styles.formBtns}>
             <View style={styles.auth}>
               <Text style={styles.text}>No account?</Text>

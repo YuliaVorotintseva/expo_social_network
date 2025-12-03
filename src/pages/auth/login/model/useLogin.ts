@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useRouter } from 'expo-router';
 
 import { SignInRequest } from '../../../../shared/types/api-types';
@@ -6,8 +7,9 @@ import { useSignInUserMutation } from '../../../../shared/api/graphql/users/endp
 
 export const useLogin = () => {
   const router = useRouter();
-  const [signInUserMutation, { error }] = useSignInUserMutation();
+  const [customError, setCustomError] = useState<string | null>(null);
   const { setToken, setIsAuthenticated, loading } = useAuth();
+  const [signInUserMutation] = useSignInUserMutation();
 
   const login = async (input: SignInRequest) => {
     try {
@@ -27,14 +29,15 @@ export const useLogin = () => {
       await setToken(token);
       setIsAuthenticated(true);
       router.replace('(tabs)');
-    } catch (error: unknown) {
-      console.error(error);
+    } catch (error: any) {
+      setCustomError(error.errors[0].extensions.errors[0].errors);
+      console.error(JSON.stringify(error, null, 2));
     }
   };
 
   return {
     login,
     loading,
-    error,
+    error: customError,
   };
 };

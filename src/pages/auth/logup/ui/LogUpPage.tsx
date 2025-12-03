@@ -97,8 +97,8 @@ export const LogUpPage: FC = () => {
                 />
               )}
             />
-            {!!error && <Text style={styles.error}>{error.message}</Text>}
           </View>
+          <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
           <View style={styles.formBtns}>
             <View style={styles.auth}>
               <Text>Already have an account?</Text>

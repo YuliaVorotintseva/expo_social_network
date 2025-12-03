@@ -1,0 +1,256 @@
+import { FC, useState } from 'react';
+import { Controller } from 'react-hook-form';
+import {
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
+
+import { useEditProfileActions } from '../modal/useEditProfileActions';
+import { GenderType } from '~/shared/types/api-types';
+import { UserIcon } from '~/shared/icons/UserIcon';
+import BackButton from '~/shared/ui/buttons/BackButton';
+import RadioButtonGroup from '~/shared/ui/buttons/RadioButtonGroup';
+import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
+
+import styles from './styles';
+
+export const ProfilePage: FC = () => {
+  const {
+    control,
+    isDirty,
+    isSubmitting,
+    pickImage,
+    onSubmit,
+    avatarUrl,
+    error,
+  } = useEditProfileActions();
+  const [selected, setSelected] = useState<GenderType>('MALE');
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <ScrollView keyboardShouldPersistTaps="handled">
+          <View style={styles.header}>
+            <BackButton />
+            <Text style={styles.title}>Profile</Text>
+            <Pressable
+              onPress={onSubmit}
+              style={[
+                styles.confirmBtn,
+                {
+                  borderBottomColor:
+                    isDirty && !isSubmitting ? '#87B71F' : '#FFFFFF',
+                },
+              ]}
+              disabled={!isDirty || isSubmitting}
+            >
+              <Text
+                style={[
+                  styles.confirmBtnText,
+                  {
+                    color: isDirty && !isSubmitting ? '#87B71F' : '#DEDEDE',
+                  },
+                ]}
+              >
+                Done
+              </Text>
+            </Pressable>
+          </View>
+
+          <View style={styles.content}>
+            <View style={styles.formInputs}>
+              <View style={styles.uploadImgArea}>
+                {avatarUrl ? (
+                  <Image
+                    source={{ uri: avatarUrl }}
+                    style={styles.previewImage}
+                  />
+                ) : (
+                  <>
+                    <UserIcon width={92} />
+                    <UploadImageButton onPress={pickImage} />
+                  </>
+                )}
+              </View>
+
+              <Text style={styles.text}>Personal info</Text>
+              <Controller
+                name="firstName"
+                control={control}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>First name</Text>
+                    <TextInput
+                      placeholder="Enter your first name"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+              <Controller
+                name="lastName"
+                control={control}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>Last name</Text>
+                    <TextInput
+                      placeholder="Enter your last name"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+              <Controller
+                name="middleName"
+                control={control}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>Surname</Text>
+                    <TextInput
+                      placeholder="Enter your surname"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+            </View>
+
+            <View style={styles.formInputs}>
+              <Text style={styles.text}>Gender</Text>
+              <RadioButtonGroup
+                options={[
+                  { label: 'Male', value: 'MALE' },
+                  { label: 'Female', value: 'FEMALE' },
+                ]}
+                selectedValue={selected}
+                onValueChange={setSelected}
+              />
+            </View>
+
+            <View style={styles.formInputs}>
+              <Text style={styles.text}>Date of birth</Text>
+            </View>
+
+            <View style={styles.formInputs}>
+              <Text style={styles.text}>Account info</Text>
+              <Controller
+                name="email"
+                control={control}
+                rules={{ required: 'E-main is required' }}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>E-mail</Text>
+                    <TextInput
+                      placeholder="Enter your e-mail"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+              <Controller
+                name="phone"
+                control={control}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>Phone number</Text>
+                    <TextInput
+                      placeholder="Enter your phone number"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      keyboardType="phone-pad"
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+              <Controller
+                name="country"
+                control={control}
+                render={({
+                  field: { onBlur, onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <View>
+                    <Text style={styles.label}>Country</Text>
+                    <TextInput
+                      placeholder="Enter your country"
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      autoCapitalize="none"
+                      style={styles.input}
+                    />
+                    {!!error && (
+                      <Text style={styles.error}>{error.message}</Text>
+                    )}
+                  </View>
+                )}
+              />
+            </View>
+          </View>
+          <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
+        </ScrollView>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
+  );
+};

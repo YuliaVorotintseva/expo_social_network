@@ -4,15 +4,16 @@
 src/shared/types/api-types.ts
 **/__generated__/
 
+.vscode/
+
 # dependencies
 node_modules/
 
 # Expo
 .expo/
 dist/
-lib/
+.lib/
 web-build/
-expo-env.d.ts
 
 # Native
 *.orig.*

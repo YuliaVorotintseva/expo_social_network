@@ -10,7 +10,7 @@ export const authLink = setContext(async (_, { headers }) => {
   return {
     headers: {
       ...headers,
-      authorization: token ? `Bearer ${token}` : '',
+      ...(token != null ? { authorization: `Bearer ${token}` } : {}),
     },
   };
 });

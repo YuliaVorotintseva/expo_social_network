@@ -1,0 +1,17 @@
+import { FC } from 'react';
+import { Pressable, Text } from 'react-native';
+
+import { TrashIcon } from '~/shared/icons/TrashIcon';
+
+import styles from './styles';
+
+type DeleteButtonProps = {
+  onPress: () => void;
+};
+
+export const DeleteButton: FC<DeleteButtonProps> = ({ onPress }) => (
+  <Pressable onPress={onPress} style={styles.content}>
+    <TrashIcon />
+    <Text>Delete</Text>
+  </Pressable>
+);

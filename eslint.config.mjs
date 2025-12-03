@@ -10,7 +10,7 @@ export default [
       '**/__generated__/',
       'node_modules/',
       'dist/',
-      'lib',
+      '.lib',
       'build/',
       'coverage/',
       '*.config.ts',

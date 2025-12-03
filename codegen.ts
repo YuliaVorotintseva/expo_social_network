@@ -1,37 +1,37 @@
-import { type CodegenConfig } from '@graphql-codegen/cli';
+import type { CodegenConfig } from '@graphql-codegen/cli';
 
 const config: CodegenConfig = {
   schema: 'https://internship-social-media.purrweb.net/graphql',
-  documents: ['src/**/*.gql'],
+  documents: ['src/shared/api/graphql/**/*.gql'],
   generates: {
-    'src/': {
+    './src/shared/types/api-types.ts': {
+      plugins: ['typescript'],
+      config: {
+        enumsAsTypes: true,
+        nonOptionalTypename: true,
+        useTypeImports: true,
+      },
+    },
+    'src/shared/api/graphql/': {
       preset: 'near-operation-file',
       presetConfig: {
         folder: '__generated__',
-        extension: '.tsx',
-        baseTypesPath: './src/shared/types/api-types.ts',
+        extension: '.ts',
+        baseTypesPath: '../../types/api-types',
       },
       plugins: ['typescript-operations', 'typescript-react-apollo'],
       config: {
-        documentMode: 'documentNodeImportFragments',
-        namingConvention: {
-          enumValues: 'keep',
-        },
-        nonOptionalTypename: true,
-        dedupeOperationSuffix: true,
-        omitOperationSuffix: true,
+        documentMode: 'graphQLTag',
+        gqlImport: 'graphql-tag#gql',
         withHooks: true,
         withComponent: false,
         withHOC: false,
-        reactApolloVersion: 3,
+        useTypeImports: true,
+        nonOptionalTypename: true,
+        importAll: false,
+        apolloReactHooksImportFrom: '@apollo/client/react',
+        apolloReactCommonImportFrom: 'react-apollo',
       },
-    },
-    './src/shared/types/api-types.ts': {
-      plugins: [
-        'typescript',
-        'typescript-operations',
-        'typescript-react-apollo',
-      ],
     },
   },
   overwrite: true,

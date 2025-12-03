@@ -17,8 +17,9 @@ import { useCreatePostActions } from '../model/useCreatePostActions';
 import { UploadIcon } from '~/shared/icons/UploadIcon';
 import BackButton from '~/shared/ui/buttons/BackButton';
 import CloseButton from '~/shared/ui/buttons/CloseButton';
-
-import styles from './styles';
+import { getStyles } from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import Styles from '~/shared/styles';
 
 type CreatePostProps = {
   isModalOpen: boolean;
@@ -26,6 +27,8 @@ type CreatePostProps = {
 };
 
 export const CreatePost: FC<CreatePostProps> = ({ isModalOpen, onClose }) => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const {
     onSubmit,
     pickImage,
@@ -124,14 +127,19 @@ export const CreatePost: FC<CreatePostProps> = ({ isModalOpen, onClose }) => {
                   styles.publishBtn,
                   {
                     backgroundColor:
-                      isDirty && !isSubmitting ? '#87B71F' : '#DEDEDE',
+                      isDirty && !isSubmitting
+                        ? Styles[theme].PrimaryInitial
+                        : Styles[theme].PrimaryDisabled,
                   },
                 ]}
                 disabled={!isDirty || isSubmitting}
               >
                 <Text
                   style={{
-                    color: isDirty && !isSubmitting ? '#FFFFFF' : '#9B9B9B',
+                    color:
+                      isDirty && !isSubmitting
+                        ? Styles[theme].TextOnColor
+                        : Styles[theme].TextDisabled,
                   }}
                 >
                   Publish

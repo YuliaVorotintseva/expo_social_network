@@ -1,26 +1,27 @@
 import { StyleSheet } from 'react-native';
 
-const styles = StyleSheet.create({
-  label: {
-    color: '#9B9B9B',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-  input: {
-    borderBottomColor: '#9B9B9B',
-    borderBottomWidth: 2,
-    backgroundColor: '#FFFFFF',
-    color: '#131313',
-    paddingTop: 12,
-    paddingBottom: 16,
-    fontWeight: '400',
-    fontSize: 16,
-  },
-  error: {
-    color: '#C2534C',
-    fontWeight: '400',
-    fontSize: 14,
-  },
-});
+import Styles from '~/shared/styles';
 
-export default styles;
+export const getStyles = (theme: 'light' | 'dark') =>
+  StyleSheet.create({
+    label: {
+      color: Styles[theme].TextSecondary,
+      fontWeight: '600',
+      fontSize: 14,
+    },
+    input: {
+      borderBottomColor: Styles[theme].BorderDisabled,
+      borderBottomWidth: 2,
+      backgroundColor: Styles[theme].BgPrimary,
+      color: Styles[theme].TextPrimary,
+      paddingTop: 12,
+      paddingBottom: 16,
+      fontWeight: '400',
+      fontSize: 16,
+    },
+    error: {
+      color: Styles[theme].TextNegative,
+      fontWeight: '400',
+      fontSize: 14,
+    },
+  });

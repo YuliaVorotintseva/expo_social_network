@@ -15,12 +15,15 @@ import {
 import { defaultSignUpValues, SignUpFormData } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
 import { SignUpRequest } from '../../../../shared/types/api-types';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { useLogup } from '../model/useLogup';
-
-import styles from '../../styles';
+import { getStyles } from '../../styles';
+import Styles from '~/shared/styles';
 
 export const LogUpPage: FC = () => {
   const router = useRouter();
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const { logup, error } = useLogup(() => router.push('success'));
   const {
     control,
@@ -112,7 +115,9 @@ export const LogUpPage: FC = () => {
                 styles.confirmBtn,
                 {
                   backgroundColor:
-                    isDirty && !isSubmitting ? '#2A2A2A' : '#EBEBEB',
+                    isDirty && !isSubmitting
+                      ? Styles[theme].PrimaryInitial
+                      : Styles[theme].PrimaryDisabled,
                 },
               ]}
               disabled={!isDirty || isSubmitting}

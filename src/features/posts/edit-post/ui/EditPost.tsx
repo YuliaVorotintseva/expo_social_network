@@ -14,11 +14,12 @@ import {
 } from 'react-native';
 
 import { useEditPostActions } from '../model/useEditPostActions';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getFormatDate } from '~/shared/utils/getFormatDate';
 import { PostModel } from '~/shared/types/api-types';
 import BackButton from '~/shared/ui/buttons/BackButton';
-
-import styles from './styles';
+import { getStyles } from './styles';
+import Styles from '~/shared/styles';
 
 type EditPostProps = {
   post: PostModel;
@@ -27,6 +28,8 @@ type EditPostProps = {
 };
 
 export const EditPost: FC<EditPostProps> = ({ post, isModalOpen, onClose }) => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const {
     onSubmit,
     pickImage,
@@ -56,7 +59,9 @@ export const EditPost: FC<EditPostProps> = ({ post, isModalOpen, onClose }) => {
                   styles.confirmBtn,
                   {
                     borderBottomColor:
-                      isDirty && !isSubmitting ? '#87B71F' : '#FFFFFF',
+                      isDirty && !isSubmitting
+                        ? Styles[theme].BorderDefault
+                        : Styles[theme].BgPrimary,
                   },
                 ]}
                 disabled={!isDirty || isSubmitting}
@@ -65,7 +70,10 @@ export const EditPost: FC<EditPostProps> = ({ post, isModalOpen, onClose }) => {
                   style={[
                     styles.confirmBtnText,
                     {
-                      color: isDirty && !isSubmitting ? '#87B71F' : '#DEDEDE',
+                      color:
+                        isDirty && !isSubmitting
+                          ? Styles[theme].TextPositive
+                          : Styles[theme].TextTertiary,
                     },
                   ]}
                 >

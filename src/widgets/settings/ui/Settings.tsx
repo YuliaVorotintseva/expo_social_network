@@ -9,8 +9,7 @@ import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 import { ExitIcon } from '~/shared/icons/ExitIcon';
 import { UserIcon } from '~/shared/icons/UserIcon';
-
-import styles from './styles';
+import { getStyles } from './styles';
 
 type SettingsProps = {
   isSettingsOpen: boolean;
@@ -22,6 +21,7 @@ export const Settings: FC<SettingsProps> = ({ isSettingsOpen, onClose }) => {
   const { logout } = useAuth();
   const { toggleTheme, theme } = useTheme();
   const { data: user } = useGetInfoAboutMeQuery();
+  const styles = getStyles(theme);
 
   const handleGoToProfile = () => {
     router.replace('profile');

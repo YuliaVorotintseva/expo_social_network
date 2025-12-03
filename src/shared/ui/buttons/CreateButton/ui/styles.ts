@@ -1,17 +1,18 @@
 import { StyleSheet } from 'react-native';
 
-const styles = StyleSheet.create({
-  content: {
-    position: 'absolute',
-    right: 16,
-    bottom: 32,
-    backgroundColor: '#87B71F',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 32,
-    height: 56,
-    width: 56,
-  },
-});
+import Styles from '~/shared/styles';
 
-export default styles;
+export const getStyles = (theme: 'light' | 'dark') =>
+  StyleSheet.create({
+    content: {
+      position: 'absolute',
+      right: 16,
+      bottom: 32,
+      backgroundColor: Styles[theme].PrimaryInitial,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: 32,
+      height: 56,
+      width: 56,
+    },
+  });

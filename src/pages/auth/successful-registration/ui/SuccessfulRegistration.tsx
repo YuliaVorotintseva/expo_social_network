@@ -4,11 +4,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Images from '../../../../shared/images';
 import { CheckIcon } from '../../../../shared/icons/CheckIcon';
 import { useAuth } from '../../../../shared/lib/AuthContext/useAuth';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 export const SuccessfulRegistrationPage = () => {
   const { setIsAuthenticated } = useAuth();
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
   return (
     <SafeAreaView style={styles.container}>

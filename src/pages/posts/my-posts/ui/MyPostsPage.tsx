@@ -11,10 +11,10 @@ import CreateButton from '~/shared/ui/buttons/CreateButton';
 import Settings from '~/widgets/settings';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
-
-import styles from './styles';
 import MyPostCard from '~/entities/posts/MyPost';
 import EditPost from '~/features/posts/edit-post';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 export const MyPostsPage: FC = () => {
   const [updatedPost, setUpdatedPost] = useState<PostModel | null>(null);
@@ -27,6 +27,8 @@ export const MyPostsPage: FC = () => {
       limit: 10,
     },
   });
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
   const handleDelete = async (id: string) => {
     try {

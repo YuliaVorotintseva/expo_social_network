@@ -1,50 +1,57 @@
 import { StyleSheet, Dimensions } from 'react-native';
 
+import Styles from '~/shared/styles';
+
 const { width: screenWidth } = Dimensions.get('screen');
 
-const styles = StyleSheet.create({
-  content: {
-    flex: 1,
-    width: screenWidth,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
-  },
-  header: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  main: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 20,
-  },
-  createdAt: {
-    alignSelf: 'center',
-    color: '#9B9B9B',
-    fontSize: 14,
-    marginBottom: 8,
-  },
-  img: {
-    marginTop: 8,
-    marginBottom: 20,
-    borderRadius: 17,
-    width: '92%',
-    height: 226,
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-  userInfo: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  btns: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-});
-
-export default styles;
+export const getStyles = (theme: 'light' | 'dark') =>
+  StyleSheet.create({
+    content: {
+      flex: 1,
+      width: screenWidth,
+      backgroundColor: Styles[theme].BgPrimary,
+      paddingHorizontal: 16,
+    },
+    header: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingVertical: 20,
+    },
+    text: {
+      color: Styles[theme].TextPrimary,
+    },
+    main: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: 20,
+    },
+    createdAt: {
+      alignSelf: 'center',
+      color: Styles[theme].TextSecondary,
+      fontSize: 14,
+      marginBottom: 8,
+    },
+    img: {
+      marginTop: 8,
+      marginBottom: 20,
+      borderRadius: 17,
+      width: (screenWidth / 100) * 92,
+      height: 226,
+    },
+    footer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: '100%',
+    },
+    userInfo: {
+      flexDirection: 'row',
+      gap: 8,
+    },
+    userName: {
+      color: Styles[theme].TextSecondary,
+    },
+    btns: {
+      flexDirection: 'row',
+      gap: 12,
+    },
+  });

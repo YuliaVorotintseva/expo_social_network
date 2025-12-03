@@ -1,8 +1,9 @@
 import { FC, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
-import styles from './styles';
 import ShowPasswordButton from '../../../buttons/ShowPasswordButton';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 type PasswordInputProps = {
   field: any;
@@ -18,6 +19,8 @@ export const PasswordInput: FC<PasswordInputProps> = ({
   placeholder,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
   return (
     <View>

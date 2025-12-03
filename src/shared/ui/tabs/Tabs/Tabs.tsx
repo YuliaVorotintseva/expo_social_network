@@ -1,7 +1,8 @@
 import { type FC } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 type TabItem = {
   content: string;
@@ -14,6 +15,8 @@ export type TabsProps = {
 };
 
 export const Tabs: FC<TabsProps> = ({ index, tabs, onChange }) => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const onClick = (newIndex: number) => {
     onChange(newIndex);
   };

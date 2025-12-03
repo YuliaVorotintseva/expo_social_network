@@ -19,10 +19,13 @@ import { UserIcon } from '~/shared/icons/UserIcon';
 import BackButton from '~/shared/ui/buttons/BackButton';
 import RadioButtonGroup from '~/shared/ui/buttons/RadioButtonGroup';
 import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
+import Styles from '~/shared/styles';
 
 export const ProfilePage: FC = () => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const {
     control,
     isDirty,
@@ -50,7 +53,9 @@ export const ProfilePage: FC = () => {
                 styles.confirmBtn,
                 {
                   borderBottomColor:
-                    isDirty && !isSubmitting ? '#87B71F' : '#FFFFFF',
+                    isDirty && !isSubmitting
+                      ? Styles[theme].BorderDefault
+                      : Styles[theme].BgPrimary,
                 },
               ]}
               disabled={!isDirty || isSubmitting}
@@ -59,7 +64,10 @@ export const ProfilePage: FC = () => {
                 style={[
                   styles.confirmBtnText,
                   {
-                    color: isDirty && !isSubmitting ? '#87B71F' : '#DEDEDE',
+                    color:
+                      isDirty && !isSubmitting
+                        ? Styles[theme].TextPositive
+                        : Styles[theme].TextTertiary,
                   },
                 ]}
               >

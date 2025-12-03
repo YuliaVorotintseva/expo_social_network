@@ -9,11 +9,13 @@ import PostCard from '~/entities/posts/PostCard';
 import Settings from '~/widgets/settings';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 export const FavoritePostsPage: FC = () => {
   const router = useRouter();
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { data, loading, fetchMore } = useFindFavoritesPostsQuery({
     variables: {

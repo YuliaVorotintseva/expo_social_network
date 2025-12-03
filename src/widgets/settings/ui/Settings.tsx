@@ -4,6 +4,8 @@ import { Image, Modal, Pressable, Text, View } from 'react-native';
 
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
 import { LightThemeIcon } from '~/shared/icons/LightThemeIcon';
+import { DarkThemeIcon } from '~/shared/icons/DarkThemeIcon';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 import { ExitIcon } from '~/shared/icons/ExitIcon';
 import { UserIcon } from '~/shared/icons/UserIcon';
@@ -18,6 +20,7 @@ type SettingsProps = {
 export const Settings: FC<SettingsProps> = ({ isSettingsOpen, onClose }) => {
   const router = useRouter();
   const { logout } = useAuth();
+  const { toggleTheme, theme } = useTheme();
   const { data: user } = useGetInfoAboutMeQuery();
 
   const handleGoToProfile = () => {
@@ -75,9 +78,18 @@ export const Settings: FC<SettingsProps> = ({ isSettingsOpen, onClose }) => {
           </View>
 
           <View>
-            <Pressable style={styles.option}>
-              <LightThemeIcon />
-              <Text style={styles.optionText}>Light theme</Text>
+            <Pressable style={styles.option} onPress={toggleTheme}>
+              {theme === 'light' ? (
+                <>
+                  <LightThemeIcon />
+                  <Text style={styles.optionText}>Light theme</Text>
+                </>
+              ) : (
+                <>
+                  <DarkThemeIcon />
+                  <Text style={styles.optionText}>Dark theme</Text>
+                </>
+              )}
             </Pressable>
           </View>
         </View>

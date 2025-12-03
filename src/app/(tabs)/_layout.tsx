@@ -1,23 +1,13 @@
 import { Tabs, Redirect } from 'expo-router';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { Text } from 'react-native';
 
 import { FavoritesIcon } from '../../shared/icons/FavoritesIcon';
 import { MyPostsIcon } from '../../shared/icons/MyPostsIcon';
 import { MainIcon } from '../../shared/icons/MainIcon';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 
-const LoadingScreen = () => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <ActivityIndicator size="large" />
-  </View>
-);
-
 export default function TabsLayout() {
-  const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return <LoadingScreen />;
-  }
+  const { isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
     return <Redirect href="/" />;

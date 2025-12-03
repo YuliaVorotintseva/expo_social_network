@@ -5,19 +5,19 @@ import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get
 import { UserIcon } from '~/shared/icons/UserIcon';
 
 import styles from './styles';
-import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 
-export const Header: FC<{ title: string }> = ({ title }) => {
+type HeaderProps = {
+  title: string;
+  onOpenSettings: () => void;
+};
+
+export const Header: FC<HeaderProps> = ({ title, onOpenSettings }) => {
   const { data: user } = useGetInfoAboutMeQuery();
-  const { setIsSettingsOpen } = useSettings();
 
   return (
     <View style={styles.header}>
       <Text style={styles.headerText}>{title}</Text>
-      <Pressable
-        style={styles.profileBtn}
-        onPress={() => setIsSettingsOpen(true)}
-      >
+      <Pressable style={styles.profileBtn} onPress={onOpenSettings}>
         {user?.userMe.avatarUrl ? (
           <Image source={{ uri: user.userMe.avatarUrl }} />
         ) : (

@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
-import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 import { LightThemeIcon } from '~/shared/icons/LightThemeIcon';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
 import { ExitIcon } from '~/shared/icons/ExitIcon';
@@ -11,18 +10,20 @@ import { UserIcon } from '~/shared/icons/UserIcon';
 
 import styles from './styles';
 
-export const Settings: FC = () => {
+type SettingsProps = {
+  isSettingsOpen: boolean;
+  onClose: () => void;
+};
+
+export const Settings: FC<SettingsProps> = ({ isSettingsOpen, onClose }) => {
   const router = useRouter();
   const { logout } = useAuth();
-  const { isSettingsOpen, setIsSettingsOpen } = useSettings();
   const { data: user } = useGetInfoAboutMeQuery();
 
   const handleGoToProfile = () => {
-    setIsSettingsOpen(false);
     router.replace('profile');
+    onClose();
   };
-
-  const handleOnClose = () => setIsSettingsOpen(false);
 
   const handleLogout = async () => {
     await logout();
@@ -33,9 +34,9 @@ export const Settings: FC = () => {
       animationType="fade"
       transparent={true}
       visible={isSettingsOpen}
-      onRequestClose={handleOnClose}
+      onRequestClose={onClose}
     >
-      <Pressable style={styles.modalOverlay} onPress={handleOnClose}>
+      <Pressable style={styles.modalOverlay} onPress={onClose}>
         <View style={styles.modalContent}>
           <View style={styles.profileSettings}>
             <View style={styles.userInfo}>

@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useFindMyPostsQuery } from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
 import { useDeletePostMutation } from '~/shared/api/graphql/posts/endpoints/delete-post/__generated__/DeletePost.mutation';
-import { useSettings } from '~/shared/lib/SettingsContext/useSettings';
 import { CreatePost } from '~/features/posts/create-post/ui/CreatePost';
 import { PostModel } from '~/shared/types/api-types';
 import CreateButton from '~/shared/ui/buttons/CreateButton';
@@ -21,7 +20,7 @@ export const MyPostsPage: FC = () => {
   const [updatedPost, setUpdatedPost] = useState<PostModel | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const { isSettingsOpen } = useSettings();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [deletePostMutation] = useDeletePostMutation();
   const { data, loading, fetchMore } = useFindMyPostsQuery({
     variables: {
@@ -69,7 +68,7 @@ export const MyPostsPage: FC = () => {
 
   return (
     <SafeAreaView style={styles.wrapper}>
-      <Header title="My posts" />
+      <Header title="My posts" onOpenSettings={() => setIsSettingsOpen(true)} />
       <View style={{ flex: 1 }}>
         {data?.myPosts?.data?.length ? (
           <View style={{ flex: 1 }}>
@@ -108,7 +107,12 @@ export const MyPostsPage: FC = () => {
           post={updatedPost!}
         />
       </View>
-      {isSettingsOpen && <Settings />}
+      {isSettingsOpen && (
+        <Settings
+          isSettingsOpen={isSettingsOpen}
+          onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
     </SafeAreaView>
   );
 };

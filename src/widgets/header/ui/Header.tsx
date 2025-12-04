@@ -21,7 +21,10 @@ export const Header: FC<HeaderProps> = ({ title }) => {
       <Text style={styles.headerText}>{title}</Text>
       <Link href="settings">
         {user?.userMe.avatarUrl ? (
-          <Image source={{ uri: user.userMe.avatarUrl }} />
+          <Image
+            source={{ uri: user.userMe.avatarUrl }}
+            style={styles.profileBtn}
+          />
         ) : (
           <UserIcon width={24} />
         )}

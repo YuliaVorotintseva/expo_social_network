@@ -20,8 +20,6 @@ export const getStyles = (theme: 'light' | 'dark') =>
     profileBtn: {
       width: 40,
       height: 40,
-      justifyContent: 'space-between',
-      alignItems: 'center',
       borderRadius: 32,
     },
   });

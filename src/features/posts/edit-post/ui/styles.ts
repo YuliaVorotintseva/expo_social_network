@@ -2,7 +2,7 @@ import { StyleSheet, Dimensions } from 'react-native';
 
 import Styles from '~/shared/styles';
 
-const { width: screenWidth } = Dimensions.get('screen');
+const { width: screenWidth, height: screenHeight } = Dimensions.get('screen');
 
 export const getStyles = (theme: 'light' | 'dark') =>
   StyleSheet.create({
@@ -10,6 +10,7 @@ export const getStyles = (theme: 'light' | 'dark') =>
       flex: 1,
       paddingHorizontal: 16,
       backgroundColor: Styles[theme].BgPrimary,
+      height: screenHeight,
     },
     header: {
       justifyContent: 'center',

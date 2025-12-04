@@ -24,15 +24,18 @@ export const PostCard: FC<PostCardProps> = ({ post, onPress }) => {
         <Text style={styles.text}>{getFormatDate(post.createdAt)}</Text>
       </View>
       <View>
-        {post.mediaUrl ? (
+        {post.mediaUrl && (
           <Image source={{ uri: post.mediaUrl }} style={styles.img} />
-        ) : null}
+        )}
       </View>
       <View style={styles.footer}>
         <View style={styles.userInfo}>
-          {post.author.avatarUrl ? (
-            <Image source={{ uri: post.author.avatarUrl }} />
-          ) : null}
+          {post.author.avatarUrl && (
+            <Image
+              source={{ uri: post.author.avatarUrl }}
+              style={styles.avatar}
+            />
+          )}
           <Text style={styles.text}>
             {`${post.author.firstName} ${post.author.lastName?.at(0)}.`}
           </Text>

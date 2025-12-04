@@ -44,9 +44,12 @@ export const OpenPostPage: FC<OpenPostPageProps> = ({ postId }) => {
         <Text style={styles.text}>{data?.post.description}</Text>
         <View style={styles.footer}>
           <View style={styles.userInfo}>
-            {data?.post.mediaUrl ? (
-              <Image source={{ uri: data.post.author.avatarUrl! }} />
-            ) : null}
+            {data?.post.mediaUrl && (
+              <Image
+                source={{ uri: data.post.author.avatarUrl ?? '' }}
+                style={styles.avatar}
+              />
+            )}
             <Text
               style={styles.userName}
             >{`${data?.post.author.firstName} ${data?.post.author.lastName?.at(0)}.`}</Text>

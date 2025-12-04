@@ -54,4 +54,9 @@ export const getStyles = (theme: 'light' | 'dark') =>
       flexDirection: 'row',
       gap: 12,
     },
+    avatar: {
+      width: 24,
+      height: 24,
+      borderRadius: 20,
+    },
   });

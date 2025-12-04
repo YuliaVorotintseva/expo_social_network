@@ -29,6 +29,22 @@ export default function RootLayout() {
                   animation: 'fade',
                 }}
               />
+              <Stack.Screen
+                name="create-post"
+                options={{
+                  presentation: 'transparentModal',
+                  headerShown: false,
+                  animation: 'fade',
+                }}
+              />
+              <Stack.Screen
+                name="edit-post"
+                options={{
+                  presentation: 'transparentModal',
+                  headerShown: false,
+                  animation: 'fade',
+                }}
+              />
             </Stack>
           </ThemeProvider>
         </AuthProvider>

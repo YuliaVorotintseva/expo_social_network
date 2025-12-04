@@ -1,24 +1,20 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { FlashList } from '@shopify/flash-list';
 import { Image, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useFindMyPostsQuery } from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
 import { useDeletePostMutation } from '~/shared/api/graphql/posts/endpoints/delete-post/__generated__/DeletePost.mutation';
-import { CreatePost } from '~/features/posts/create-post/ui/CreatePost';
-import { PostModel } from '~/shared/types/api-types';
 import CreateButton from '~/shared/ui/buttons/CreateButton';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
 import MyPostCard from '~/entities/posts/MyPost';
-import EditPost from '~/features/posts/edit-post';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getStyles } from './styles';
+import { useRouter } from 'expo-router';
 
 export const MyPostsPage: FC = () => {
-  const [updatedPost, setUpdatedPost] = useState<PostModel | null>(null);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const router = useRouter();
   const [deletePostMutation] = useDeletePostMutation();
   const { data, loading, fetchMore } = useFindMyPostsQuery({
     variables: {
@@ -78,10 +74,7 @@ export const MyPostsPage: FC = () => {
               renderItem={({ item }) => (
                 <MyPostCard
                   onDelete={() => handleDelete(item.id)}
-                  onPress={() => {
-                    setUpdatedPost(item);
-                    setIsEditModalOpen(true);
-                  }}
+                  onPress={() => router.push(`edit-post/${item.id}`)}
                   post={item}
                 />
               )}
@@ -96,16 +89,7 @@ export const MyPostsPage: FC = () => {
             <Text>You haven't posted any posts yet</Text>
           </View>
         )}
-        <CreateButton onOpen={() => setIsCreateModalOpen(true)} />
-        <CreatePost
-          isModalOpen={isCreateModalOpen}
-          onClose={() => setIsCreateModalOpen(false)}
-        />
-        <EditPost
-          isModalOpen={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-          post={updatedPost!}
-        />
+        <CreateButton />
       </View>
     </SafeAreaView>
   );

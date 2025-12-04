@@ -40,4 +40,9 @@ export const getStyles = (theme: 'light' | 'dark') =>
     text: {
       color: Styles[theme].TextPrimary,
     },
+    avatar: {
+      width: 24,
+      height: 24,
+      borderRadius: 20,
+    },
   });

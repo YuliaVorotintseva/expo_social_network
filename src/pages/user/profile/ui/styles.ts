@@ -12,6 +12,7 @@ export const getStyles = (theme: 'light' | 'dark') =>
       backgroundColor: Styles[theme].BgPrimary,
     },
     header: {
+      flex: 1,
       justifyContent: 'center',
       alignItems: 'center',
       paddingVertical: 20,

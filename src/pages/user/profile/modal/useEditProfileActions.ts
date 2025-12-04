@@ -1,13 +1,14 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import * as ImagePicker from 'expo-image-picker';
 
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
 import { useUpdateUserMutation } from '~/shared/api/graphql/users/endpoints/update-user/__generated__/UpdateUser.mutation';
 import { EditProfileRequest, GenderType } from '~/shared/types/api-types';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { deleteFile } from '~/shared/api/fetcher/deleteFile';
 import { getSignedUrl } from '~/shared/api/fetcher/getSignedUrl';
 import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
+import { UpdateProfileFormData } from '../lib/form-resolver';
 
 type AvatarFile = {
   file: ImagePicker.ImagePickerAsset;
@@ -15,18 +16,10 @@ type AvatarFile = {
   clearUrl: string;
 };
 
-type ProfilePageFormData = {
-  birthDate?: string;
-  country?: string;
-  email: string;
-  firstName?: string;
-  gender?: GenderType;
-  lastName?: string;
-  middleName?: string;
-  phone?: string;
-};
-
-export const useEditProfileActions = () => {
+export const useEditProfileActions = (
+  birthDate: string,
+  gender: GenderType,
+) => {
   const [customError, setCustomError] = useState<string | null>(null);
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
@@ -36,18 +29,18 @@ export const useEditProfileActions = () => {
     handleSubmit,
     reset,
     formState: { isDirty, isSubmitting },
-  } = useForm<ProfilePageFormData>({
+  } = useForm<UpdateProfileFormData>({
     defaultValues: {
-      birthDate: data?.userMe.birthDate ?? '',
+      birthDate: birthDate,
       country: data?.userMe.country ?? '',
       email: data?.userMe.email,
       firstName: data?.userMe.firstName ?? '',
-      gender: (data?.userMe.gender as GenderType) ?? 'MALE',
+      gender: gender,
       lastName: data?.userMe.lastName ?? '',
       middleName: data?.userMe.middleName ?? '',
       phone: data?.userMe.phone ?? '',
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const pickImage = async () => {
@@ -90,8 +83,8 @@ export const useEditProfileActions = () => {
         firstName: input.firstName,
         lastName: input.lastName,
         middleName: input.middleName,
-        gender: input.gender,
-        birthDate: input.birthDate,
+        gender,
+        birthDate,
         email: input.email,
         phone: input.phone,
         country: input.country,

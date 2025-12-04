@@ -1,5 +1,6 @@
 import { FC } from 'react';
-import { Text, View, Pressable, Image } from 'react-native';
+import { Link } from 'expo-router';
+import { Text, View, Image } from 'react-native';
 
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
@@ -8,10 +9,9 @@ import { getStyles } from './styles';
 
 type HeaderProps = {
   title: string;
-  onOpenSettings: () => void;
 };
 
-export const Header: FC<HeaderProps> = ({ title, onOpenSettings }) => {
+export const Header: FC<HeaderProps> = ({ title }) => {
   const { data: user } = useGetInfoAboutMeQuery();
   const { theme } = useTheme();
   const styles = getStyles(theme);
@@ -19,13 +19,13 @@ export const Header: FC<HeaderProps> = ({ title, onOpenSettings }) => {
   return (
     <View style={styles.header}>
       <Text style={styles.headerText}>{title}</Text>
-      <Pressable style={styles.profileBtn} onPress={onOpenSettings}>
+      <Link href="settings">
         {user?.userMe.avatarUrl ? (
           <Image source={{ uri: user.userMe.avatarUrl }} />
         ) : (
           <UserIcon width={24} />
         )}
-      </Pressable>
+      </Link>
     </View>
   );
 };

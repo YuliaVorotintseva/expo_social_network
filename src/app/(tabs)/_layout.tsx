@@ -13,7 +13,7 @@ export default function TabsLayout() {
   const { theme } = useTheme();
 
   if (!isAuthenticated) {
-    return <Redirect href="/" />;
+    return <Redirect href="../" />;
   }
 
   return (

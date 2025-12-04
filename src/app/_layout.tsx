@@ -1,4 +1,4 @@
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router';
 import { ApolloProvider } from '@apollo/client/react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -12,7 +12,24 @@ export default function RootLayout() {
       <ApolloProvider client={client}>
         <AuthProvider>
           <ThemeProvider>
-            <Slot />
+            <Stack>
+              <Stack.Screen name="index" options={{ headerShown: false }} />
+              <Stack.Screen name="logup" options={{ headerShown: false }} />
+              <Stack.Screen name="success" options={{ headerShown: false }} />
+
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="profile" options={{ headerShown: false }} />
+              <Stack.Screen name="post" options={{ headerShown: false }} />
+
+              <Stack.Screen
+                name="settings"
+                options={{
+                  presentation: 'transparentModal',
+                  headerShown: false,
+                  animation: 'fade',
+                }}
+              />
+            </Stack>
           </ThemeProvider>
         </AuthProvider>
       </ApolloProvider>

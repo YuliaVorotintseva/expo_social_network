@@ -44,6 +44,6 @@ export const getStyles = (theme: 'light' | 'dark') =>
     },
     optionText: {
       fontSize: 18,
-      color: '#131313',
+      color: Styles[theme].TextPrimary,
     },
   });

@@ -23,9 +23,11 @@ import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getStyles } from './styles';
 import Styles from '~/shared/styles';
+import SetAvatarModal from '~/shared/ui/modal/SetAvatarModal';
 
 export const ProfilePage: FC = () => {
   const [selectedGender, setSelectedGender] = useState<GenderType>('MALE');
+  const [isSetAvatarModalVisible, setIsSetAvatarModalVisible] = useState(false);
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string>('');
   const { theme } = useTheme();
@@ -34,7 +36,9 @@ export const ProfilePage: FC = () => {
     control,
     isDirty,
     isSubmitting,
+    openCamera,
     pickImage,
+    deleteAvatar,
     onSubmit,
     avatarUrl,
     error,
@@ -90,7 +94,9 @@ export const ProfilePage: FC = () => {
                 ) : (
                   <UserIcon width={92} />
                 )}
-                <UploadImageButton onPress={pickImage} />
+                <UploadImageButton
+                  onPress={() => setIsSetAvatarModalVisible(true)}
+                />
               </View>
 
               <Text style={styles.text}>Personal info</Text>
@@ -284,6 +290,15 @@ export const ProfilePage: FC = () => {
             </View>
           </View>
           <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
+          {isSetAvatarModalVisible && (
+            <SetAvatarModal
+              isVisible={isSetAvatarModalVisible}
+              onClose={() => setIsSetAvatarModalVisible(false)}
+              openCamera={openCamera}
+              pickImage={pickImage}
+              deleteAvatar={deleteAvatar}
+            />
+          )}
         </ScrollView>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

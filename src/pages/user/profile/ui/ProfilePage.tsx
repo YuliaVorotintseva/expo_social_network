@@ -13,16 +13,23 @@ import {
   View,
 } from 'react-native';
 
+import { CalendarModal } from '~/shared/ui/calendar/ModalCalenar/ui/ModalCalendar';
 import { useEditProfileActions } from '../modal/useEditProfileActions';
 import { GenderType } from '~/shared/types/api-types';
 import { UserIcon } from '~/shared/icons/UserIcon';
 import BackButton from '~/shared/ui/buttons/BackButton';
 import RadioButtonGroup from '~/shared/ui/buttons/RadioButtonGroup';
 import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
+import Styles from '~/shared/styles';
 
 export const ProfilePage: FC = () => {
+  const [selectedGender, setSelectedGender] = useState<GenderType>('MALE');
+  const [isCalendarVisible, setIsCalendarVisible] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<string>('');
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const {
     control,
     isDirty,
@@ -31,8 +38,7 @@ export const ProfilePage: FC = () => {
     onSubmit,
     avatarUrl,
     error,
-  } = useEditProfileActions();
-  const [selected, setSelected] = useState<GenderType>('MALE');
+  } = useEditProfileActions(selectedDate, selectedGender);
 
   return (
     <KeyboardAvoidingView
@@ -50,7 +56,9 @@ export const ProfilePage: FC = () => {
                 styles.confirmBtn,
                 {
                   borderBottomColor:
-                    isDirty && !isSubmitting ? '#87B71F' : '#FFFFFF',
+                    isDirty && !isSubmitting
+                      ? Styles[theme].BorderDefault
+                      : Styles[theme].BgPrimary,
                 },
               ]}
               disabled={!isDirty || isSubmitting}
@@ -59,7 +67,10 @@ export const ProfilePage: FC = () => {
                 style={[
                   styles.confirmBtnText,
                   {
-                    color: isDirty && !isSubmitting ? '#87B71F' : '#DEDEDE',
+                    color:
+                      isDirty && !isSubmitting
+                        ? Styles[theme].TextPositive
+                        : Styles[theme].TextTertiary,
                   },
                 ]}
               >
@@ -77,11 +88,9 @@ export const ProfilePage: FC = () => {
                     style={styles.previewImage}
                   />
                 ) : (
-                  <>
-                    <UserIcon width={92} />
-                    <UploadImageButton onPress={pickImage} />
-                  </>
+                  <UserIcon width={92} />
                 )}
+                <UploadImageButton onPress={pickImage} />
               </View>
 
               <Text style={styles.text}>Personal info</Text>
@@ -108,6 +117,7 @@ export const ProfilePage: FC = () => {
                   </View>
                 )}
               />
+
               <Controller
                 name="lastName"
                 control={control}
@@ -131,6 +141,7 @@ export const ProfilePage: FC = () => {
                   </View>
                 )}
               />
+
               <Controller
                 name="middleName"
                 control={control}
@@ -163,13 +174,29 @@ export const ProfilePage: FC = () => {
                   { label: 'Male', value: 'MALE' },
                   { label: 'Female', value: 'FEMALE' },
                 ]}
-                selectedValue={selected}
-                onValueChange={setSelected}
+                selectedValue={selectedGender}
+                onValueChange={setSelectedGender}
               />
             </View>
 
             <View style={styles.formInputs}>
               <Text style={styles.text}>Date of birth</Text>
+              <CalendarModal
+                visible={isCalendarVisible}
+                selectedDate={selectedDate || undefined}
+                onDateSelect={(date: string) => setSelectedDate(date)}
+                onClose={() => setIsCalendarVisible(false)}
+              />
+              <Pressable onPress={() => setIsCalendarVisible(true)}>
+                <Text style={styles.label}>Country</Text>
+                <TextInput
+                  placeholder="Enter B-day"
+                  value={selectedDate}
+                  autoCapitalize="none"
+                  style={styles.input}
+                  editable={false}
+                />
+              </Pressable>
             </View>
 
             <View style={styles.formInputs}>
@@ -177,7 +204,6 @@ export const ProfilePage: FC = () => {
               <Controller
                 name="email"
                 control={control}
-                rules={{ required: 'E-main is required' }}
                 render={({
                   field: { onBlur, onChange, value },
                   fieldState: { error },
@@ -199,6 +225,7 @@ export const ProfilePage: FC = () => {
                   </View>
                 )}
               />
+
               <Controller
                 name="phone"
                 control={control}
@@ -223,6 +250,7 @@ export const ProfilePage: FC = () => {
                   </View>
                 )}
               />
+
               <Controller
                 name="country"
                 control={control}

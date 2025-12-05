@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as ImagePicker from 'expo-image-picker';
 
 import { useUpdatePostMutation } from '~/shared/api/graphql/posts/endpoints/update-post/__generated__/UpdatePost.mutation';
-import { EditPostRequest, PostModel } from '~/shared/types/api-types';
+import { EditPostRequest } from '~/shared/types/api-types';
 import { deleteFile } from '~/shared/api/fetcher/deleteFile';
 import { getSignedUrl } from '~/shared/api/fetcher/getSignedUrl';
 import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
@@ -20,8 +20,9 @@ type EditPostFormData = {
 };
 
 export const useEditPostActions = (
-  currentPost: PostModel,
-  onClose: () => void,
+  id: string,
+  currentTitle: string,
+  currentPost: string,
 ) => {
   const [customError, setCustomError] = useState<string | null>(null);
   const [mediaFile, setMediaFile] = useState<MediaFile>();
@@ -32,8 +33,8 @@ export const useEditPostActions = (
     formState: { isDirty, isSubmitting },
   } = useForm<EditPostFormData>({
     defaultValues: {
-      title: currentPost?.title ?? '',
-      post: currentPost?.description ?? '',
+      title: currentTitle,
+      post: currentPost,
     },
     mode: 'onBlur',
   });
@@ -75,7 +76,7 @@ export const useEditPostActions = (
 
       const postData: EditPostRequest = {
         mediaUrl: mediaFile?.clearUrl,
-        id: currentPost?.id,
+        id,
         title: input.title,
         description: input.post,
       };
@@ -85,8 +86,6 @@ export const useEditPostActions = (
           input: postData,
         },
       });
-
-      onClose();
     } catch (error: any) {
       if (!!mediaFile && !!mediaFile.file) {
         await deleteFile(mediaFile.clearUrl, 'POSTS');

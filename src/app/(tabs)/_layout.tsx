@@ -5,19 +5,22 @@ import { FavoritesIcon } from '../../shared/icons/FavoritesIcon';
 import { MyPostsIcon } from '../../shared/icons/MyPostsIcon';
 import { MainIcon } from '../../shared/icons/MainIcon';
 import { useAuth } from '~/shared/lib/AuthContext/useAuth';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import Styles from '~/shared/styles';
 
 export default function TabsLayout() {
   const { isAuthenticated } = useAuth();
+  const { theme } = useTheme();
 
   if (!isAuthenticated) {
-    return <Redirect href="/" />;
+    return <Redirect href="../" />;
   }
 
   return (
     <Tabs
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: Styles[theme].BgPrimary,
           height: 70,
         },
         headerShown: false,
@@ -34,7 +37,9 @@ export default function TabsLayout() {
           tabBarLabel: ({ focused }: any) => (
             <Text
               style={{
-                color: focused ? '#87B71F' : '#DEDEDE',
+                color: focused
+                  ? Styles[theme].TextAccent
+                  : Styles[theme].TextTertiary,
                 fontSize: 12,
               }}
             >
@@ -54,7 +59,9 @@ export default function TabsLayout() {
           tabBarLabel: ({ focused }: any) => (
             <Text
               style={{
-                color: focused ? '#87B71F' : '#DEDEDE',
+                color: focused
+                  ? Styles[theme].TextAccent
+                  : Styles[theme].TextTertiary,
                 fontSize: 12,
               }}
             >
@@ -74,7 +81,9 @@ export default function TabsLayout() {
           tabBarLabel: ({ focused }: any) => (
             <Text
               style={{
-                color: focused ? '#87B71F' : '#DEDEDE',
+                color: focused
+                  ? Styles[theme].TextAccent
+                  : Styles[theme].TextTertiary,
                 fontSize: 12,
               }}
             >

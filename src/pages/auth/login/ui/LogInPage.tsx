@@ -15,12 +15,15 @@ import {
 import { SignInFormData, defaultSignInValues } from '../lib/form-resolver';
 import PasswordInput from '../../../../shared/ui/inputs/PasswordInput';
 import { SignInRequest } from '../../../../shared/types/api-types';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { useLogin } from '../model/useLogin';
-
-import styles from '../../styles';
+import { getStyles } from '../../styles';
+import Styles from '~/shared/styles';
 
 export const LogInPage: FC = () => {
   const router = useRouter();
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const { login, error } = useLogin();
   const {
     control,
@@ -105,7 +108,9 @@ export const LogInPage: FC = () => {
                 styles.confirmBtn,
                 {
                   backgroundColor:
-                    isDirty && !isSubmitting ? '#2A2A2A' : '#EBEBEB',
+                    isDirty && !isSubmitting
+                      ? Styles[theme].PrimaryInitial
+                      : Styles[theme].PrimaryDisabled,
                 },
               ]}
               disabled={!isDirty || isSubmitting}

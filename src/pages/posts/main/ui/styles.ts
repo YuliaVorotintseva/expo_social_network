@@ -1,14 +1,16 @@
 import { StyleSheet } from 'react-native';
 
-const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-  tabs: {
-    paddingVertical: 20,
-    paddingHorizontal: 16,
-  },
-});
+import Styles from '~/shared/styles';
+import { Theme } from '~/shared/types/types';
 
-export default styles;
+export const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    wrapper: {
+      flex: 1,
+      backgroundColor: Styles[theme].BgPrimary,
+    },
+    tabs: {
+      paddingVertical: 20,
+      paddingHorizontal: 16,
+    },
+  });

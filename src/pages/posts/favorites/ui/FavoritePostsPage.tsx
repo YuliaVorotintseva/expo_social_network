@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, View, Image } from 'react-native';
@@ -6,15 +6,15 @@ import { FlashList } from '@shopify/flash-list';
 
 import { useFindFavoritesPostsQuery } from '~/shared/api/graphql/posts/endpoints/find-favorite-posts/__generated__/FindFavoritePosts.query';
 import PostCard from '~/entities/posts/PostCard';
-import Settings from '~/widgets/settings';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 export const FavoritePostsPage: FC = () => {
   const router = useRouter();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const { data, loading, fetchMore } = useFindFavoritesPostsQuery({
     variables: {
       limit: 10,
@@ -45,10 +45,7 @@ export const FavoritePostsPage: FC = () => {
 
   return (
     <SafeAreaView style={styles.wrapper}>
-      <Header
-        title={'Favorites'}
-        onOpenSettings={() => setIsSettingsOpen(true)}
-      />
+      <Header title={'Favorites'} />
       <View style={{ flex: 1 }}>
         {data?.favouritePosts?.data?.length ? (
           <View style={{ flex: 1 }}>
@@ -73,12 +70,6 @@ export const FavoritePostsPage: FC = () => {
           </View>
         )}
       </View>
-      {isSettingsOpen && (
-        <Settings
-          isSettingsOpen={isSettingsOpen}
-          onClose={() => setIsSettingsOpen(false)}
-        />
-      )}
     </SafeAreaView>
   );
 };

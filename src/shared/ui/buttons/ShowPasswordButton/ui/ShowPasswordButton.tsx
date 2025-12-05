@@ -3,8 +3,8 @@ import { Pressable, View } from 'react-native';
 
 import { ShowPasswordIcon } from '../../../../icons/ShowPasswordIcon';
 import { HidePasswordIcon } from '../../../../icons/HidePasswordIcon';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
 type ShowPasswordButtonProps = {
   showPassword: boolean;
@@ -16,14 +16,19 @@ export const ShowPasswordButton: FC<ShowPasswordButtonProps> = ({
   showPassword,
   onPress,
   isValid,
-}) => (
-  <View style={styles.container}>
-    <Pressable onPress={onPress} style={styles.content}>
-      {showPassword ? (
-        <ShowPasswordIcon isValid={isValid} />
-      ) : (
-        <HidePasswordIcon isValid={isValid} />
-      )}
-    </Pressable>
-  </View>
-);
+}) => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
+
+  return (
+    <View style={styles.container}>
+      <Pressable onPress={onPress} style={styles.content}>
+        {showPassword ? (
+          <ShowPasswordIcon isValid={isValid} />
+        ) : (
+          <HidePasswordIcon isValid={isValid} />
+        )}
+      </Pressable>
+    </View>
+  );
+};

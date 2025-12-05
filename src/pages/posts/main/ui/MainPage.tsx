@@ -5,19 +5,19 @@ import { SafeAreaView, View, Text, Image } from 'react-native';
 
 import { useGetAllPostsQuery } from '~/shared/api/graphql/posts/endpoints/get-all-posts/__generated__/GetAllPosts.query';
 import { useGetInfoAboutMeQuery } from '~/shared/api/graphql/users/endpoints/get-info-about-me/__generated__/GetInfoAboutMe.query';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { Tabs } from '~/shared/ui/tabs/Tabs/Tabs';
 import PostCard from '~/entities/posts/PostCard';
-import Settings from '~/widgets/settings';
 import Header from '~/widgets/header';
 import Images from '~/shared/images';
-
-import styles from './styles';
+import { getStyles } from './styles';
 
 export const MainPage: FC = () => {
   const router = useRouter();
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
   const [isShowTop, setIsShowTop] = useState(false);
   const { data: user } = useGetInfoAboutMeQuery();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { data, loading, fetchMore } = useGetAllPostsQuery({
     variables: {
       limit: 10,
@@ -53,7 +53,6 @@ export const MainPage: FC = () => {
       <View style={{ flex: 1, marginTop: 40 }}>
         <Header
           title={`Hello ${user?.userMe.firstName ? user.userMe.firstName : 'unknown'}!`}
-          onOpenSettings={() => setIsSettingsOpen(true)}
         />
         <View style={{ flex: 1 }}>
           <View style={styles.tabs}>
@@ -88,12 +87,6 @@ export const MainPage: FC = () => {
           )}
         </View>
       </View>
-      {isSettingsOpen && (
-        <Settings
-          isSettingsOpen={isSettingsOpen}
-          onClose={() => setIsSettingsOpen(false)}
-        />
-      )}
     </SafeAreaView>
   );
 };

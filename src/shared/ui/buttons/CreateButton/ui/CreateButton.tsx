@@ -1,12 +1,17 @@
 import { FC } from 'react';
-import { Pressable } from 'react-native';
+import { Link } from 'expo-router';
 
 import { CreateIcon } from '~/shared/icons/CreateIcon';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
 
-import styles from './styles';
+export const CreateButton: FC = () => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
 
-export const CreateButton: FC<{ onOpen: () => void }> = ({ onOpen }) => (
-  <Pressable onPress={onOpen} style={styles.content}>
-    <CreateIcon />
-  </Pressable>
-);
+  return (
+    <Link href="create-post" style={styles.link}>
+      <CreateIcon />
+    </Link>
+  );
+};

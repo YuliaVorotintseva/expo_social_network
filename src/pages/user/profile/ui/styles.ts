@@ -1,10 +1,11 @@
 import { Dimensions, StyleSheet } from 'react-native';
 
 import Styles from '~/shared/styles';
+import { Theme } from '~/shared/types/types';
 
 const { width: screenWidth } = Dimensions.get('window');
 
-export const getStyles = (theme: 'light' | 'dark') =>
+export const getStyles = (theme: Theme) =>
   StyleSheet.create({
     container: {
       flex: 1,

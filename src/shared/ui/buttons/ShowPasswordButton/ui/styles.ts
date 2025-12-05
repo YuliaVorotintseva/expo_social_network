@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 import Styles from '~/shared/styles';
+import { Theme } from '~/shared/types/types';
 
-export const getStyles = (theme: 'light' | 'dark') =>
+export const getStyles = (theme: Theme) =>
   StyleSheet.create({
     container: {
       position: 'absolute',

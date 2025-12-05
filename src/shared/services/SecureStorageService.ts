@@ -2,7 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 export const SecureStorageServiceKeys = {
   TOKEN: 'token',
-  USER_ID: 'userId',
+  THEME: 'userId',
 };
 
 export type SecureStorageServiceKeysType =

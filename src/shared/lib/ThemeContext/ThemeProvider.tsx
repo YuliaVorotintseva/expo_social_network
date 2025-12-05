@@ -1,21 +1,30 @@
 import { useState, useEffect, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
 
 import { Theme, ThemeContext } from './ThemeContext';
+import {
+  SecureStorageService,
+  SecureStorageServiceKeys,
+} from '~/shared/services/SecureStorageService';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const systemColorScheme = useColorScheme();
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    if (systemColorScheme) {
-      setTheme(systemColorScheme);
-    }
+    const init = async () => {
+      const theme = await SecureStorageService.get(
+        SecureStorageServiceKeys.THEME,
+      );
+      if (theme) {
+        setTheme(theme as Theme);
+      }
+    };
+    init();
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = async () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
+    await SecureStorageService.set(SecureStorageServiceKeys.THEME, theme);
   };
 
   return (

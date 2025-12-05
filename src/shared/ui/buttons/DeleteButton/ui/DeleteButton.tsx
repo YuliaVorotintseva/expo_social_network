@@ -12,6 +12,6 @@ type DeleteButtonProps = {
 export const DeleteButton: FC<DeleteButtonProps> = ({ onPress }) => (
   <Pressable onPress={onPress} style={styles.content}>
     <TrashIcon />
-    <Text>Delete</Text>
+    <Text style={styles.text}>Delete</Text>
   </Pressable>
 );

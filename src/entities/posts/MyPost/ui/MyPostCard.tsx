@@ -19,8 +19,8 @@ export const MyPostCard: FC<MyPostCardProps> = ({
 }) => (
   <Swipeable
     renderRightActions={() => (
-      <View style={{ width: 40 }}>
-        <View style={{ transform: [{ translateX: -80 }] }}>
+      <View style={{ width: 80 }}>
+        <View style={{ transform: [{ translateX: -40 }] }}>
           <DeleteButton onPress={onDelete} />
         </View>
       </View>

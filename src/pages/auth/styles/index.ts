@@ -74,6 +74,8 @@ export const getStyles = (theme: Theme) =>
     },
     confirmBtnText: {
       color: Styles[theme].TextContrast,
+      fontWeight: '500',
+      fontSize: 16,
     },
     authBtn: {
       backgroundColor: Styles[theme].BgPrimary,

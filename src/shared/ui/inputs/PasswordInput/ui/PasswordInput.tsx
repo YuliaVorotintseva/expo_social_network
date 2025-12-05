@@ -4,6 +4,7 @@ import { Text, TextInput, View } from 'react-native';
 import ShowPasswordButton from '../../../buttons/ShowPasswordButton';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getStyles } from './styles';
+import Styles from '~/shared/styles';
 
 type PasswordInputProps = {
   field: any;
@@ -28,6 +29,7 @@ export const PasswordInput: FC<PasswordInputProps> = ({
       <View>
         <TextInput
           placeholder={placeholder}
+          placeholderTextColor={Styles[theme].TextSecondary}
           onBlur={field.onBlur}
           onChangeText={field.onChange}
           value={field.value}

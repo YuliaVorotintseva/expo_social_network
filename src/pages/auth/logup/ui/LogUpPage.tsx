@@ -65,6 +65,7 @@ export const LogUpPage: FC = () => {
                   <Text style={styles.label}>E-mail</Text>
                   <TextInput
                     placeholder="Enter your e-mail"
+                    placeholderTextColor={Styles[theme].TextSecondary}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
@@ -104,7 +105,7 @@ export const LogUpPage: FC = () => {
           <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
           <View style={styles.formBtns}>
             <View style={styles.auth}>
-              <Text>Already have an account?</Text>
+              <Text style={styles.text}>Already have an account?</Text>
               <Pressable onPress={() => router.back()} style={styles.authBtn}>
                 <Text style={styles.authBtnText}>Log in</Text>
               </Pressable>

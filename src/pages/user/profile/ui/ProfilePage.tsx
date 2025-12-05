@@ -105,6 +105,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>First name</Text>
                     <TextInput
                       placeholder="Enter your first name"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -129,6 +130,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Last name</Text>
                     <TextInput
                       placeholder="Enter your last name"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -153,6 +155,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Surname</Text>
                     <TextInput
                       placeholder="Enter your surname"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -188,9 +191,10 @@ export const ProfilePage: FC = () => {
                 onClose={() => setIsCalendarVisible(false)}
               />
               <Pressable onPress={() => setIsCalendarVisible(true)}>
-                <Text style={styles.label}>Country</Text>
+                <Text style={styles.label}>B-day</Text>
                 <TextInput
                   placeholder="Enter B-day"
+                  placeholderTextColor={Styles[theme].TextSecondary}
                   value={selectedDate}
                   autoCapitalize="none"
                   style={styles.input}
@@ -212,6 +216,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>E-mail</Text>
                     <TextInput
                       placeholder="Enter your e-mail"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -237,6 +242,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Phone number</Text>
                     <TextInput
                       placeholder="Enter your phone number"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -262,6 +268,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Country</Text>
                     <TextInput
                       placeholder="Enter your country"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}

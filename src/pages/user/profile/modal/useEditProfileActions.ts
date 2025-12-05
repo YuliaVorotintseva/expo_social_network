@@ -11,7 +11,7 @@ import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
 import { UpdateProfileFormData } from '../lib/form-resolver';
 
 type AvatarFile = {
-  file: ImagePicker.ImagePickerAsset;
+  file?: ImagePicker.ImagePickerAsset;
   signedUrl: string;
   clearUrl: string;
 };
@@ -23,7 +23,10 @@ export const useEditProfileActions = (
   const [customError, setCustomError] = useState<string | null>(null);
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
-  const [avatarFile, setAvatarFile] = useState<AvatarFile | null>(null);
+  const [avatarFile, setAvatarFile] = useState<AvatarFile>({
+    signedUrl: '',
+    clearUrl: data?.userMe.avatarUrl ?? '',
+  });
   const {
     control,
     handleSubmit,
@@ -31,11 +34,11 @@ export const useEditProfileActions = (
     formState: { isDirty, isSubmitting },
   } = useForm<UpdateProfileFormData>({
     defaultValues: {
-      birthDate: birthDate,
+      birthDate: data?.userMe.birthDate ?? birthDate,
       country: data?.userMe.country ?? '',
       email: data?.userMe.email,
       firstName: data?.userMe.firstName ?? '',
-      gender: gender,
+      gender: (data?.userMe.gender as GenderType) ?? gender,
       lastName: data?.userMe.lastName ?? '',
       middleName: data?.userMe.middleName ?? '',
       phone: data?.userMe.phone ?? '',

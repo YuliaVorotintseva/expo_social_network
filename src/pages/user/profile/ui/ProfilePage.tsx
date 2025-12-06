@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native';
 
-import { CalendarModal } from '~/shared/ui/calendar/ModalCalenar/ui/ModalCalendar';
+import { CalendarModal } from '~/shared/ui/calendar/ModalCalendar/ui/ModalCalendar';
 import { useEditProfileActions } from '../modal/useEditProfileActions';
 import { GenderType } from '~/shared/types/api-types';
 import { UserIcon } from '~/shared/icons/UserIcon';

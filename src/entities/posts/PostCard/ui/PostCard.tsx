@@ -43,7 +43,7 @@ export const PostCard: FC<PostCardProps> = ({ post, onPress }) => {
         <View style={styles.btns}>
           <LikeButton postId={post.id} isLiked={post.isLiked} />
           <Text style={styles.text}>{post.likesCount}</Text>
-          <ShareButton postId={post.id} />
+          <ShareButton id={post.id} />
         </View>
       </View>
     </TouchableOpacity>

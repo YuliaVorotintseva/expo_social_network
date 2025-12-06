@@ -14,7 +14,10 @@ export default {
   },
   expo: {
     sdkVersion: '51.0.0',
-    plugins: ['expo-router'],
+    plugins: [
+      'expo-router',
+      ['react-native-bootsplash', { assetsDir: 'assets/bootsplash' }],
+    ],
   },
   android: {
     hermes: false,

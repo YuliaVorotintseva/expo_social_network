@@ -1,8 +1,8 @@
 import { Modal, Pressable, Text, View } from 'react-native';
-import { Calendar, CalendarProps } from 'react-native-calendars';
+import { DatePicker } from 'react-native-wheel-pick';
+
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getStyles } from './styles';
-import Styles from '~/shared/styles';
 
 type CalendarModalProps = {
   visible: boolean;
@@ -13,14 +13,11 @@ type CalendarModalProps = {
 
 export const CalendarModal = ({
   visible,
-  selectedDate,
   onDateSelect,
   onClose,
 }: CalendarModalProps) => {
   const { theme } = useTheme();
   const styles = getStyles(theme);
-  const handleDayPress: CalendarProps['onDayPress'] = day =>
-    onDateSelect(day.dateString);
 
   return (
     <Modal
@@ -36,24 +33,12 @@ export const CalendarModal = ({
               <Text style={styles.title}>Pick the date of your birth</Text>
             </View>
 
-            <Calendar
-              onDayPress={handleDayPress}
-              markedDates={
-                selectedDate
-                  ? {
-                      [selectedDate]: {
-                        selected: true,
-                        selectedTextColor: Styles[theme].TextPrimary,
-                      },
-                    }
-                  : {}
-              }
-              theme={{
-                selectedDayBackgroundColor: Styles[theme].BgPrimary,
-                todayTextColor: Styles[theme].TextPrimary,
-                dayTextColor: Styles[theme].TextSecondary,
-                arrowColor: Styles[theme].TextPrimary,
-              }}
+            <DatePicker
+              order="D.M.Y"
+              style={styles.datepicker}
+              minimumDate={new Date('1925-01-01')}
+              maximumDate={new Date()}
+              onDateChange={(date: any) => onDateSelect(date.dateString)}
             />
           </View>
 

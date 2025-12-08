@@ -19,7 +19,7 @@ export const getStyles = (theme: Theme) =>
       width: (screenWidth / 100) * 92,
     },
     calendar: {
-      padding: 12,
+      paddingVertical: 16,
       borderWidth: 1,
       borderRadius: 16,
       backgroundColor: Styles[theme].BgPrimary,
@@ -28,7 +28,13 @@ export const getStyles = (theme: Theme) =>
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: 12,
+      paddingBottom: 18,
+      marginBottom: 18,
+    },
+    datepicker: {
+      backgroundColor: Styles[theme].BgPrimary,
+      width: (screenWidth / 100) * 87,
+      color: Styles[theme].TextPrimary,
     },
     title: {
       fontSize: 13,

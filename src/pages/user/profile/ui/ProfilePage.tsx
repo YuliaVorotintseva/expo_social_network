@@ -192,7 +192,6 @@ export const ProfilePage: FC = () => {
               <Text style={styles.text}>Date of birth</Text>
               <CalendarModal
                 visible={isCalendarVisible}
-                selectedDate={selectedDate || undefined}
                 onDateSelect={(date: string) => setSelectedDate(date)}
                 onClose={() => setIsCalendarVisible(false)}
               />

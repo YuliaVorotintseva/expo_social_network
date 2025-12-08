@@ -1,15 +1,15 @@
-//import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { ApolloProvider } from '@apollo/client/react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-//import BootSplash from 'react-native-bootsplash';
+import BootSplash from 'react-native-bootsplash';
 
 import { ThemeProvider } from '~/shared/lib/ThemeContext/ThemeProvider';
 import { AuthProvider } from '../shared/lib/AuthContext/AuthProvider';
 import { client } from '../shared/api/apollo/client/ApolloClient';
 
 export default function RootLayout() {
-  /*const [isAppReady, setIsAppReady] = useState(false);
+  const [isAppReady, setIsAppReady] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -20,7 +20,7 @@ export default function RootLayout() {
 
   if (!isAppReady) {
     return null;
-  }*/
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

@@ -60,14 +60,6 @@ export default function RootLayout() {
                   animation: 'fade',
                 }}
               />
-              <Stack.Screen
-                name="share"
-                options={{
-                  presentation: 'transparentModal',
-                  headerShown: false,
-                  animation: 'fade',
-                }}
-              />
             </Stack>
           </ThemeProvider>
         </AuthProvider>

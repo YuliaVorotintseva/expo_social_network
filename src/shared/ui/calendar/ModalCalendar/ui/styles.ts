@@ -33,8 +33,9 @@ export const getStyles = (theme: Theme) =>
     },
     datepicker: {
       backgroundColor: Styles[theme].BgPrimary,
-      width: (screenWidth / 100) * 87,
       color: Styles[theme].TextPrimary,
+      width: (screenWidth / 100) * 87,
+      height: 190,
     },
     title: {
       fontSize: 13,

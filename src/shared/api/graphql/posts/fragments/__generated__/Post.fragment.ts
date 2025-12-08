@@ -30,6 +30,7 @@ export type PostFragmentFragment = {
 
 export const PostFragmentFragmentDoc = gql`
   fragment PostFragment on PostModel {
+    __typename
     id
     title
     description

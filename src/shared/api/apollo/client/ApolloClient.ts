@@ -15,15 +15,27 @@ const httpLink = createHttpLink({
 
 const cache = new InMemoryCache({
   typePolicies: {
+    PostModel: {
+      keyFields: ['id'],
+    },
     Query: {
       fields: {
         posts: {
           keyArgs: ['type'],
           merge(existing = { data: [], pageInfo: null }, incoming) {
-            return {
-              ...incoming,
-              data: [...existing.data, ...incoming.data],
-            };
+            return { ...incoming, data: [...existing.data, ...incoming.data] };
+          },
+        },
+        myPosts: {
+          keyArgs: false,
+          merge(existing = { data: [], pageInfo: null }, incoming) {
+            return { ...incoming, data: [...existing.data, ...incoming.data] };
+          },
+        },
+        favouritePosts: {
+          keyArgs: false,
+          merge(existing = { data: [], pageInfo: null }, incoming) {
+            return { ...incoming, data: [...existing.data, ...incoming.data] };
           },
         },
       },

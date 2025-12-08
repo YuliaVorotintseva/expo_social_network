@@ -6,8 +6,6 @@ import globals from 'globals';
 export default [
   {
     ignores: [
-      'src/shared/types/api-types.ts',
-      '**/__generated__/',
       'node_modules/',
       'dist/',
       '.lib',

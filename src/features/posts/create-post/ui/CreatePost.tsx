@@ -66,6 +66,7 @@ export const CreatePost: FC = () => {
                     <Text style={styles.label}>Title</Text>
                     <TextInput
                       placeholder="Enter title of post"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -90,6 +91,7 @@ export const CreatePost: FC = () => {
                     <Text style={styles.label}>Post</Text>
                     <TextInput
                       placeholder="Enter your post"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}

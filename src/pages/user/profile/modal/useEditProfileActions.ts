@@ -11,7 +11,7 @@ import { uploadFileToS3 } from '~/shared/api/fetcher/uploadFileToS3';
 import { UpdateProfileFormData } from '../lib/form-resolver';
 
 type AvatarFile = {
-  file: ImagePicker.ImagePickerAsset;
+  file?: ImagePicker.ImagePickerAsset;
   signedUrl: string;
   clearUrl: string;
 };
@@ -23,7 +23,10 @@ export const useEditProfileActions = (
   const [customError, setCustomError] = useState<string | null>(null);
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
-  const [avatarFile, setAvatarFile] = useState<AvatarFile | null>(null);
+  const [avatarFile, setAvatarFile] = useState<AvatarFile>({
+    signedUrl: '',
+    clearUrl: data?.userMe.avatarUrl ?? '',
+  });
   const {
     control,
     handleSubmit,
@@ -31,17 +34,46 @@ export const useEditProfileActions = (
     formState: { isDirty, isSubmitting },
   } = useForm<UpdateProfileFormData>({
     defaultValues: {
-      birthDate: birthDate,
+      birthDate: data?.userMe.birthDate ?? birthDate,
       country: data?.userMe.country ?? '',
       email: data?.userMe.email,
       firstName: data?.userMe.firstName ?? '',
-      gender: gender,
+      gender: (data?.userMe.gender as GenderType) ?? gender,
       lastName: data?.userMe.lastName ?? '',
       middleName: data?.userMe.middleName ?? '',
       phone: data?.userMe.phone ?? '',
     },
     mode: 'onChange',
   });
+
+  const openCamera = async () => {
+    const { status } = await ImagePicker.requestCameraPermissionsAsync();
+    if (status !== 'granted') {
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      const signedUrl = await getSignedUrl(result.assets[0], 'AVATARS');
+
+      if (!signedUrl) {
+        throw new Error('Error occured while getting signed URL');
+      }
+
+      const clearUrl = signedUrl.split('?')[0];
+      setAvatarFile({
+        file: result.assets[0],
+        signedUrl,
+        clearUrl,
+      });
+    }
+  };
 
   const pickImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -70,6 +102,10 @@ export const useEditProfileActions = (
         clearUrl,
       });
     }
+  };
+
+  const deleteAvatar = async () => {
+    await deleteFile(avatarFile.clearUrl, 'AVATARS');
   };
 
   const onSubmit = handleSubmit(async input => {
@@ -101,7 +137,7 @@ export const useEditProfileActions = (
       }
     } catch (error: any) {
       if (!!avatarFile && !!avatarFile.file) {
-        await deleteFile(avatarFile.clearUrl, 'AVATARS');
+        await deleteAvatar();
       }
 
       setCustomError(error.errors[0].extensions.errors[0].errors);
@@ -113,7 +149,9 @@ export const useEditProfileActions = (
     control,
     isDirty,
     isSubmitting,
+    openCamera,
     pickImage,
+    deleteAvatar,
     onSubmit,
     avatarUrl: avatarFile?.clearUrl,
     error: customError,

@@ -67,6 +67,7 @@ export const LogInPage: FC = () => {
                   <Text style={styles.label}>E-mail</Text>
                   <TextInput
                     placeholder="Enter your e-mail"
+                    placeholderTextColor={Styles[theme].TextSecondary}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
@@ -109,7 +110,7 @@ export const LogInPage: FC = () => {
                 {
                   backgroundColor:
                     isDirty && !isSubmitting
-                      ? Styles[theme].PrimaryInitial
+                      ? Styles[theme].SecondaryPressed
                       : Styles[theme].PrimaryDisabled,
                 },
               ]}

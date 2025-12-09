@@ -3,8 +3,9 @@ import { View, Text, Pressable } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import { GenderType } from '~/shared/types/api-types';
-
-import styles from './styles';
+import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
+import { getStyles } from './styles';
+import Styles from '~/shared/styles';
 
 type RadioOption = {
   label: string;
@@ -22,6 +23,9 @@ export const RadioButtonGroup: FC<RadioButtonGroupProps> = ({
   selectedValue,
   onValueChange,
 }) => {
+  const { theme } = useTheme();
+  const styles = getStyles(theme);
+
   return (
     <View style={styles.container}>
       {options.map(option => (
@@ -34,13 +38,13 @@ export const RadioButtonGroup: FC<RadioButtonGroupProps> = ({
             <MaterialIcons
               name="radio-button-checked"
               size={24}
-              color="#131313"
+              color={Styles[theme].PrimaryPressed}
             />
           ) : (
             <MaterialIcons
               name="radio-button-unchecked"
               size={24}
-              color="#131313"
+              color={Styles[theme].PrimaryPressed}
             />
           )}
           <Text style={styles.label}>{option.label}</Text>

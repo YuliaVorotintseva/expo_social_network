@@ -5,10 +5,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#C2534C',
     zIndex: -1,
     width: 120,
-    height: '100%',
+    height: 357,
     justifyContent: 'center',
     alignItems: 'flex-end',
     paddingRight: 20,
+  },
+  text: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#FFFFFF',
+    marginTop: 4,
   },
 });
 

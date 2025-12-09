@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native';
 
-import { CalendarModal } from '~/shared/ui/calendar/ModalCalenar/ui/ModalCalendar';
+import { CalendarModal } from '~/shared/ui/calendar/ModalCalendar/ui/ModalCalendar';
 import { useEditProfileActions } from '../modal/useEditProfileActions';
 import { GenderType } from '~/shared/types/api-types';
 import { UserIcon } from '~/shared/icons/UserIcon';
@@ -23,9 +23,11 @@ import UploadImageButton from '~/shared/ui/buttons/UploadImageButton';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import { getStyles } from './styles';
 import Styles from '~/shared/styles';
+import SetAvatarModal from '~/shared/ui/modal/SetAvatarModal';
 
 export const ProfilePage: FC = () => {
   const [selectedGender, setSelectedGender] = useState<GenderType>('MALE');
+  const [isSetAvatarModalVisible, setIsSetAvatarModalVisible] = useState(false);
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string>('');
   const { theme } = useTheme();
@@ -34,7 +36,9 @@ export const ProfilePage: FC = () => {
     control,
     isDirty,
     isSubmitting,
+    openCamera,
     pickImage,
+    deleteAvatar,
     onSubmit,
     avatarUrl,
     error,
@@ -90,7 +94,9 @@ export const ProfilePage: FC = () => {
                 ) : (
                   <UserIcon width={92} />
                 )}
-                <UploadImageButton onPress={pickImage} />
+                <UploadImageButton
+                  onPress={() => setIsSetAvatarModalVisible(true)}
+                />
               </View>
 
               <Text style={styles.text}>Personal info</Text>
@@ -105,6 +111,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>First name</Text>
                     <TextInput
                       placeholder="Enter your first name"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -129,6 +136,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Last name</Text>
                     <TextInput
                       placeholder="Enter your last name"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -153,6 +161,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Surname</Text>
                     <TextInput
                       placeholder="Enter your surname"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -183,14 +192,14 @@ export const ProfilePage: FC = () => {
               <Text style={styles.text}>Date of birth</Text>
               <CalendarModal
                 visible={isCalendarVisible}
-                selectedDate={selectedDate || undefined}
                 onDateSelect={(date: string) => setSelectedDate(date)}
                 onClose={() => setIsCalendarVisible(false)}
               />
               <Pressable onPress={() => setIsCalendarVisible(true)}>
-                <Text style={styles.label}>Country</Text>
+                <Text style={styles.label}>B-day</Text>
                 <TextInput
                   placeholder="Enter B-day"
+                  placeholderTextColor={Styles[theme].TextSecondary}
                   value={selectedDate}
                   autoCapitalize="none"
                   style={styles.input}
@@ -212,6 +221,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>E-mail</Text>
                     <TextInput
                       placeholder="Enter your e-mail"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -237,6 +247,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Phone number</Text>
                     <TextInput
                       placeholder="Enter your phone number"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -262,6 +273,7 @@ export const ProfilePage: FC = () => {
                     <Text style={styles.label}>Country</Text>
                     <TextInput
                       placeholder="Enter your country"
+                      placeholderTextColor={Styles[theme].TextSecondary}
                       onBlur={onBlur}
                       onChangeText={onChange}
                       value={value}
@@ -277,6 +289,15 @@ export const ProfilePage: FC = () => {
             </View>
           </View>
           <View>{!!error && <Text style={styles.error}>{error}</Text>}</View>
+          {isSetAvatarModalVisible && (
+            <SetAvatarModal
+              isVisible={isSetAvatarModalVisible}
+              onClose={() => setIsSetAvatarModalVisible(false)}
+              openCamera={openCamera}
+              pickImage={pickImage}
+              deleteAvatar={deleteAvatar}
+            />
+          )}
         </ScrollView>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>

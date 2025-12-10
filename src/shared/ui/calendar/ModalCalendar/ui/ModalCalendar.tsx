@@ -34,7 +34,7 @@ export const CalendarModal = ({
             </View>
 
             <DatePicker
-              order="D.M.Y"
+              order="D-M-Y"
               style={styles.datepicker}
               minimumDate={new Date('1925-01-01')}
               maximumDate={new Date()}

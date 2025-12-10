@@ -12,14 +12,12 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
       "~/*": ["src/*"]
     }
   },
   "exclude": [
-    "**/__generated__/**",
     "node_modules/",
     "*.config.ts",
     "*.config.js",

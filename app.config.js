@@ -20,7 +20,6 @@ export default {
   ios: {
     bundleIdentifier: 'com.yulia.socialnetwork',
   },
-  ios: {},
   extra: {
     eas: {
       projectId: '47abe246-4398-42cc-8468-0d883e14a1ea',

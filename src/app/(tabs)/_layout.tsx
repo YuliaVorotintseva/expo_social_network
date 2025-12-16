@@ -9,8 +9,12 @@ import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
 import Styles from '~/shared/styles';
 
 export default function TabsLayout() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const { theme } = useTheme();
+
+  if (loading) {
+    return null;
+  }
 
   if (!isAuthenticated) {
     return <Redirect href="../" />;

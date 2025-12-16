@@ -2,6 +2,7 @@ import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 
 import { useCreatePostMutation } from '~/shared/api/graphql/posts/endpoints/create-post/__generated__/CreatePost.mutation';
+import { FindMyPostsDocument } from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
 import { useForm } from 'react-hook-form';
 import { CreatePostRequest } from '~/shared/types/api-types';
 import { deleteFile } from '~/shared/api/fetcher/deleteFile';
@@ -24,6 +25,7 @@ export const useCreatePostActions = () => {
   const [customError, setCustomError] = useState<string | null>(null);
   const [createPostMutation] = useCreatePostMutation();
   const {
+    reset,
     control,
     handleSubmit,
     formState: { isDirty, isSubmitting },
@@ -77,7 +79,12 @@ export const useCreatePostActions = () => {
               mediaUrl: mediaFile.clearUrl.trim(),
             } as CreatePostRequest,
           },
+          refetchQueries: [
+            { query: FindMyPostsDocument, variables: { limit: 10 } },
+          ],
         });
+
+        reset();
       }
     } catch (error: any) {
       if (!!mediaFile && !!mediaFile.file) {

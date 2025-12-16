@@ -18,9 +18,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     const checkAuth = async () => {
       const token = await SecureStorageService.get(
         SecureStorageServiceKeys.TOKEN,
-      );
+      ).finally(() => setLoading(false));
       setIsAuthenticated(!!token);
-      setLoading(false);
     };
     checkAuth();
   }, []);

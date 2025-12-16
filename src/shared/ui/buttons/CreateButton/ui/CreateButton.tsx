@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { Link } from 'expo-router';
+import { View } from 'react-native';
 
 import { CreateIcon } from '~/shared/icons/CreateIcon';
 import { useTheme } from '~/shared/lib/ThemeContext/useTheme';
@@ -10,8 +11,10 @@ export const CreateButton: FC = () => {
   const styles = getStyles(theme);
 
   return (
-    <Link href="create-post" style={styles.link}>
-      <CreateIcon />
-    </Link>
+    <View style={styles.content}>
+      <Link href="create-post">
+        <CreateIcon />
+      </Link>
+    </View>
   );
 };

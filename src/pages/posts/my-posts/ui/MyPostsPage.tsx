@@ -3,7 +3,10 @@ import { FlashList } from '@shopify/flash-list';
 import { Image, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useFindMyPostsQuery } from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
+import {
+  FindMyPostsDocument,
+  useFindMyPostsQuery,
+} from '~/shared/api/graphql/posts/endpoints/find-my-posts/__generated__/FindMyPosts.query';
 import { useDeletePostMutation } from '~/shared/api/graphql/posts/endpoints/delete-post/__generated__/DeletePost.mutation';
 import CreateButton from '~/shared/ui/buttons/CreateButton';
 import Header from '~/widgets/header';
@@ -28,6 +31,9 @@ export const MyPostsPage: FC = () => {
     try {
       const response = await deletePostMutation({
         variables: { input: { id } },
+        refetchQueries: [
+          { query: FindMyPostsDocument, variables: { limit: 10 } },
+        ],
       });
       if (!response.data?.postDelete.ok) {
         throw response.error;

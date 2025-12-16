@@ -24,9 +24,9 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <ApolloProvider client={client}>
-        <AuthProvider>
-          <ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <ApolloProvider client={client}>
             <Stack>
               <Stack.Screen name="index" options={{ headerShown: false }} />
               <Stack.Screen name="logup" options={{ headerShown: false }} />
@@ -61,9 +61,9 @@ export default function RootLayout() {
                 }}
               />
             </Stack>
-          </ThemeProvider>
-        </AuthProvider>
-      </ApolloProvider>
+          </ApolloProvider>
+        </ThemeProvider>
+      </AuthProvider>
     </GestureHandlerRootView>
   );
 }

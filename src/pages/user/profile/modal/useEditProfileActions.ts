@@ -16,10 +16,7 @@ type AvatarFile = {
   clearUrl: string;
 };
 
-export const useEditProfileActions = (
-  birthDate: string,
-  gender: GenderType,
-) => {
+export const useEditProfileActions = () => {
   const [customError, setCustomError] = useState<string | null>(null);
   const { data } = useGetInfoAboutMeQuery();
   const [updateUserMutation] = useUpdateUserMutation();
@@ -34,11 +31,11 @@ export const useEditProfileActions = (
     formState: { isDirty, isSubmitting },
   } = useForm<UpdateProfileFormData>({
     defaultValues: {
-      birthDate: data?.userMe.birthDate ?? birthDate,
+      birthDate: data?.userMe.birthDate ?? '',
       country: data?.userMe.country ?? '',
       email: data?.userMe.email,
       firstName: data?.userMe.firstName ?? '',
-      gender: (data?.userMe.gender as GenderType) ?? gender,
+      gender: (data?.userMe.gender as GenderType) ?? '',
       lastName: data?.userMe.lastName ?? '',
       middleName: data?.userMe.middleName ?? '',
       phone: data?.userMe.phone ?? '',
@@ -119,8 +116,8 @@ export const useEditProfileActions = (
         firstName: input.firstName,
         lastName: input.lastName,
         middleName: input.middleName,
-        gender,
-        birthDate,
+        gender: input.gender,
+        birthDate: input.birthDate,
         email: input.email,
         phone: input.phone,
         country: input.country,
@@ -133,7 +130,17 @@ export const useEditProfileActions = (
       });
 
       if (response.data?.userEditProfile.user) {
-        reset();
+        const newUserData = response.data?.userEditProfile.user;
+        reset({
+          birthDate: newUserData.birthDate ?? '',
+          country: newUserData.country ?? '',
+          email: newUserData.email,
+          firstName: newUserData.firstName ?? '',
+          gender: (newUserData.gender as GenderType) ?? '',
+          lastName: newUserData.lastName ?? '',
+          middleName: newUserData.middleName ?? '',
+          phone: newUserData.phone ?? '',
+        });
       }
     } catch (error: any) {
       if (!!avatarFile && !!avatarFile.file) {

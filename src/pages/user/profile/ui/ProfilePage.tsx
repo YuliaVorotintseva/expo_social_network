@@ -15,7 +15,6 @@ import {
 
 import { CalendarModal } from '~/shared/ui/calendar/ModalCalendar/ui/ModalCalendar';
 import { useEditProfileActions } from '../modal/useEditProfileActions';
-import { GenderType } from '~/shared/types/api-types';
 import { UserIcon } from '~/shared/icons/UserIcon';
 import BackButton from '~/shared/ui/buttons/BackButton';
 import RadioButtonGroup from '~/shared/ui/buttons/RadioButtonGroup';
@@ -26,10 +25,8 @@ import Styles from '~/shared/styles';
 import SetAvatarModal from '~/shared/ui/modal/SetAvatarModal';
 
 export const ProfilePage: FC = () => {
-  const [selectedGender, setSelectedGender] = useState<GenderType>('MALE');
   const [isSetAvatarModalVisible, setIsSetAvatarModalVisible] = useState(false);
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string>('');
   const { theme } = useTheme();
   const styles = getStyles(theme);
   const {
@@ -42,7 +39,7 @@ export const ProfilePage: FC = () => {
     onSubmit,
     avatarUrl,
     error,
-  } = useEditProfileActions(selectedDate, selectedGender);
+  } = useEditProfileActions();
 
   return (
     <KeyboardAvoidingView
@@ -177,35 +174,52 @@ export const ProfilePage: FC = () => {
             </View>
 
             <View style={styles.formInputs}>
-              <Text style={styles.text}>Gender</Text>
-              <RadioButtonGroup
-                options={[
-                  { label: 'Male', value: 'MALE' },
-                  { label: 'Female', value: 'FEMALE' },
-                ]}
-                selectedValue={selectedGender}
-                onValueChange={setSelectedGender}
+              <Controller
+                name="gender"
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <View>
+                    <Text style={styles.text}>Gender</Text>
+                    <RadioButtonGroup
+                      options={[
+                        { label: 'Male', value: 'MALE' },
+                        { label: 'Female', value: 'FEMALE' },
+                      ]}
+                      selectedValue={value}
+                      onValueChange={onChange}
+                    />
+                  </View>
+                )}
               />
             </View>
 
             <View style={styles.formInputs}>
-              <Text style={styles.text}>Date of birth</Text>
-              <CalendarModal
-                visible={isCalendarVisible}
-                onDateSelect={(date: string) => setSelectedDate(date)}
-                onClose={() => setIsCalendarVisible(false)}
+              <Controller
+                name="birthDate"
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                  <View>
+                    <Text style={styles.text}>Date of birth</Text>
+                    <CalendarModal
+                      visible={isCalendarVisible}
+                      onDateSelect={onChange}
+                      onClose={() => setIsCalendarVisible(false)}
+                    />
+
+                    <Pressable onPress={() => setIsCalendarVisible(true)}>
+                      <Text style={styles.label}>B-day</Text>
+                      <TextInput
+                        placeholder="Enter B-day"
+                        placeholderTextColor={Styles[theme].TextSecondary}
+                        value={value}
+                        autoCapitalize="none"
+                        style={styles.input}
+                        editable={false}
+                      />
+                    </Pressable>
+                  </View>
+                )}
               />
-              <Pressable onPress={() => setIsCalendarVisible(true)}>
-                <Text style={styles.label}>B-day</Text>
-                <TextInput
-                  placeholder="Enter B-day"
-                  placeholderTextColor={Styles[theme].TextSecondary}
-                  value={selectedDate}
-                  autoCapitalize="none"
-                  style={styles.input}
-                  editable={false}
-                />
-              </Pressable>
             </View>
 
             <View style={styles.formInputs}>

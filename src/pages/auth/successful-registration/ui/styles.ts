@@ -28,6 +28,6 @@ export const getStyles = (theme: Theme) =>
       justifyContent: 'center',
     },
     startBtnText: {
-      color: Styles[theme].TextAccent,
+      color: Styles[theme].BgPrimary,
     },
   });
